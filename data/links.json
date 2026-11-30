@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15",
+  "updated": "2026-11-30",
   "owner": "Amin Peracha",
   "site_name": "SunglassDealsDaily",
   "future_domain": "sunglassdealsdaily.com",
@@ -31,6 +31,15 @@
       "name": "Costa Del Mar",
       "home": "https://www.costadelmar.com/en-us",
       "cj": {"advertiser_id": "5626771", "status": "application_pending", "click_base": null}
+    },
+    "otra": {
+      "name": "Otra Eyewear",
+      "home": "https://www.otraeyewear.com/",
+      "network": "awin",
+      "awin_advertiser_id": "96299",
+      "awin_publisher_id": "3128392",
+      "tracked": true,
+      "status": "Awin approved"
     }
   },
   "products": [
@@ -1007,6 +1016,246 @@
           "note": "Sunglass Hut showed $530.00."
         }
       ]
+    },
+    {
+      "id": "otra-kenny",
+      "brand": "Otra Eyewear",
+      "name": "Kenny",
+      "code": "KEN-BLKSMK-151",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "cateye",
+      "tags": ["classic", "gift"],
+      "summary": "Otra describes Kenny in black as a slim cat-eye with a black frame and smoke-tinted lenses. On November 30, 2026 the product page showed a sale price of $45.50 and a regular price of $65.00.",
+      "size_line": "Otra lists frame width 145 mm (5.70 in), frame height 36.5 mm (1.43 in), and nose gap 19 mm (0.74 in).",
+      "lens_line": "The page lists the lens colour as Smoke and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "The Kenny page does not say whether this lens is polarized.",
+      "offers": [
+        {
+          "label": "Black, smoke",
+          "url": "https://www.otraeyewear.com/products/kenny-black-smoke",
+          "polarized": null,
+          "price": 45.50,
+          "compare_at": 65.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "KEN-BLKSMK-151",
+          "image": "/media/products/otra-kenny.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-stevie",
+      "brand": "Otra Eyewear",
+      "name": "Stevie",
+      "code": "STEV-BLKOLV-361",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "teardrop",
+      "tags": ["aviator", "gift"],
+      "summary": "Otra calls this Stevie colorway an oversized aviator in black with olive lenses. On November 30, 2026 the product page showed $45.50, with a regular price of $65.00.",
+      "size_line": "Otra lists frame width 143 mm (5.6 in), frame height 56.1 mm (2.2 in), and nose gap 14 mm (0.5 in).",
+      "lens_line": "The page lists the lens colour as Olive and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "Otra's page says these lenses are not polarized.",
+      "offers": [
+        {
+          "label": "Black, olive",
+          "url": "https://www.otraeyewear.com/products/stevie-black-1",
+          "polarized": false,
+          "price": 45.50,
+          "compare_at": 65.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "STEV-BLKOLV-361",
+          "image": "/media/products/otra-stevie.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-rosie",
+      "brand": "Otra Eyewear",
+      "name": "Rosie",
+      "code": "ROS-BLKSMK-461",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "round",
+      "tags": ["classic", "gift"],
+      "summary": "Otra describes Rosie in black as a slim oval metal frame with smoke lenses. On November 30, 2026 the product page showed $49.00, with a regular price of $70.00.",
+      "size_line": "Otra lists frame width 138 mm (5.4 in), frame height 34.7 mm (1.36 in), and nose gap 20 mm (0.8 in).",
+      "lens_line": "The page lists the lens colour as Smoke and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "The Rosie page does not say whether this lens is polarized.",
+      "offers": [
+        {
+          "label": "Black, smoke",
+          "url": "https://www.otraeyewear.com/products/rosie-black",
+          "polarized": null,
+          "price": 49.00,
+          "compare_at": 70.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "ROS-BLKSMK-461",
+          "image": "/media/products/otra-rosie.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $49.00. The same page showed $70.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-ila",
+      "brand": "Otra Eyewear",
+      "name": "Ila",
+      "code": "ILA-GLDBRN-038",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "rectangle",
+      "tags": ["classic", "gift"],
+      "summary": "Otra describes Ila in gold as small rectangular sunglasses in polished gold metal with brown lenses. On November 30, 2026 the product page showed $30.00, with a regular price of $70.00.",
+      "size_line": "Otra lists frame width 144.7 mm (5.7 in), frame height 36 mm (1.4 in), and nose gap 20 mm (0.8 in).",
+      "lens_line": "The page lists the lens colour as Brown and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "Otra's page says these lenses are non-polarized.",
+      "offers": [
+        {
+          "label": "Gold, brown",
+          "url": "https://www.otraeyewear.com/products/ila-gold",
+          "polarized": false,
+          "price": 30.00,
+          "compare_at": 70.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "ILA-GLDBRN-038",
+          "image": "/media/products/otra-ila.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $30.00. The same page showed $70.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-hazel",
+      "brand": "Otra Eyewear",
+      "name": "Hazel",
+      "code": "HAZ-BLKSMK-353",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "cateye",
+      "tags": ["classic", "gift"],
+      "summary": "Otra describes Hazel in black as a rounded thin cat-eye in polished black with smoke lenses. On November 30, 2026 the product page showed $45.50, with a regular price of $65.00.",
+      "size_line": "Otra lists frame width 145 mm (5.7 in), frame height 34.3 mm (1.3 in), and nose gap 19 mm (0.7 in).",
+      "lens_line": "The page lists the lens colour as Smoke and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "The Hazel page says polarization is not mentioned for this lens.",
+      "offers": [
+        {
+          "label": "Black, smoke",
+          "url": "https://www.otraeyewear.com/products/hazel-black",
+          "polarized": null,
+          "price": 45.50,
+          "compare_at": 65.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "HAZ-BLKSMK-353",
+          "image": "/media/products/otra-hazel.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-cameron",
+      "brand": "Otra Eyewear",
+      "name": "Cameron",
+      "code": "CAMR-TRTBRN-962",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "teardrop",
+      "tags": ["aviator", "gift"],
+      "summary": "Otra describes Cameron in tortoiseshell as a classic aviator in lightweight acetate with brown lenses. On November 30, 2026 the product page showed $45.50, with a regular price of $65.00.",
+      "size_line": "Otra lists frame width 143 mm, frame height 57.5 mm, and nose gap 15 mm. The inch figures next to those measurements are blank on the page.",
+      "lens_line": "The page lists the frame colour as Tortoiseshell, the lens colour as Brown, and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "The Cameron page does not say whether this lens is polarized.",
+      "offers": [
+        {
+          "label": "Tortoiseshell, brown",
+          "url": "https://www.otraeyewear.com/products/cameron-tort-brown",
+          "polarized": null,
+          "price": 45.50,
+          "compare_at": 65.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "CAMR-TRTBRN-962",
+          "image": "/media/products/otra-cameron.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-yara",
+      "brand": "Otra Eyewear",
+      "name": "Yara",
+      "code": "YAR-BLKLBLU-999",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "teardrop",
+      "tags": ["aviator", "gift"],
+      "summary": "Otra describes Yara as a classic aviator with a black frame and light blue lenses. On November 30, 2026 the product page showed $29.00, with a regular price of $65.00.",
+      "size_line": "Otra lists frame width 140 mm, frame height 55.5 mm, and nose gap 14 mm. The inch figures next to those measurements are blank on the page.",
+      "lens_line": "The page lists the frame colour as Black, the lens colour as Blue, and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "Otra's page says the Yara lenses are non-polarized.",
+      "offers": [
+        {
+          "label": "Black, light blue",
+          "url": "https://www.otraeyewear.com/products/yara-black-light-blue",
+          "polarized": false,
+          "price": 29.00,
+          "compare_at": 65.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "YAR-BLKLBLU-999",
+          "image": "/media/products/otra-yara.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $29.00. The same page showed $65.00 as the regular price."
+        }
+      ]
+    },
+    {
+      "id": "otra-hannah",
+      "brand": "Otra Eyewear",
+      "name": "Hannah",
+      "code": "HAN-GLDSBRN-896",
+      "merchant": "otra",
+      "audience": "unisex",
+      "shape": "hex",
+      "tags": ["classic", "gift"],
+      "summary": "Otra describes Hannah as a gold metal frame in a hexagon shape with a smokey gradient brown lens. On November 30, 2026 the product page showed $49.00, with a regular price of $70.00.",
+      "size_line": "Otra lists frame width 140.7 mm, frame height 40.2 mm, and nose gap 20 mm. The inch figures next to those measurements are blank on the page.",
+      "lens_line": "The page lists the frame colour as Gold, the lens colour as Smokey Brown, and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
+      "polarized_line": "Otra's page says the product description does not specify whether these lenses are polarized.",
+      "offers": [
+        {
+          "label": "Gold, smokey brown",
+          "url": "https://www.otraeyewear.com/products/hannah-gold-smokey-brown",
+          "polarized": null,
+          "price": 49.00,
+          "compare_at": 70.00,
+          "currency": "USD",
+          "price_checked": "2026-11-30",
+          "sku": "HAN-GLDSBRN-896",
+          "image": "/media/products/otra-hannah.jpg",
+          "image_width": 600,
+          "image_height": 819,
+          "note": "Otra Eyewear showed $49.00. The same page showed $70.00 as the regular price."
+        }
+      ]
     }
   ],
   "guides": [
@@ -1079,7 +1328,7 @@
       "path": "best/polarized-sunglasses-under-200",
       "title": "Best polarized sunglasses under $200",
       "h1": "Polarized sunglasses under $200",
-      "intro": "On November 15, 2026, every polarized colorway whose price we could read was over $200. Oakley Half Jacket 2.0 XL Prizm Deep Water Polarized was $225.00. Oakley Holbrook Prizm Black Polarized was $237.00. Maui Jim Red Sands was $259.00 and Peahi was $289.00 at Sunglass Hut. Costa's pages did not show a price, so those frames are not listed as under $200. Non-polarized colorways that did price under $200 are linked below and labeled as not polarized."
+      "intro": "A polarized colorway is listed with a price only when that price was read on the merchant page within the last 72 hours and is under $200. Older stored prices are not shown. Costa's pages did not show a price, so those frames are not listed as under $200. Non-polarized colorways with a current price under $200 are linked below and labeled as not polarized."
     },
     {
       "type": "best",
@@ -1119,9 +1368,9 @@
       "intro": "Ray-Ban and Oakley are different companies and different shapes. This page puts the Wayfarer RB2140 colorway next to the Holbrook colorways we priced, because those are the two models people use as the stand-in for each brand. It is not a score.",
       "points": [
         "Wayfarer RB2140, polished black, G-15, 50-22: the Ray-Ban page we opened did not show a price.",
-        "Holbrook OO9102, matte black, Prizm Grey: Oakley showed $174.00. The Prizm Black Polarized colorway of the same model showed $237.00.",
-        "Wayfarer on this page is a G-15 lens. Holbrook's priced everyday colorway is Prizm Grey, and polarized is a separate Holbrook colorway.",
-        "Both links go to the brand's own US site. CJ applications for Ray-Ban (3175074) and Oakley (1463156) are still pending, so the buttons are plain URLs."
+        "Holbrook OO9102 was read on November 15, 2026 in two colorways, Prizm Grey and Prizm Black Polarized. Those prices are more than 72 hours old, so this page does not show them.",
+        "Wayfarer on this page is a G-15 lens. Holbrook's everyday colorway on that read was Prizm Grey, and polarized is a separate Holbrook colorway.",
+        "Both links go to the brand's own US site. CJ applications for Ray-Ban (3175074) and Oakley (1463156) are still pending, so those buttons are plain URLs. Otra Eyewear is the approved Awin program on this site."
       ]
     },
     {
@@ -1148,11 +1397,11 @@
       "h1": "Holbrook vs Frogskins",
       "a": "oakley-holbrook",
       "b": "oakley-frogskins",
-      "intro": "Both are square Oakley lifestyle frames in O Matter. The prices below are the colorways Oakley showed on November 15, 2026, not a sale we invented.",
+      "intro": "Both are square Oakley lifestyle frames in O Matter. The prices read on November 15, 2026 are more than 72 hours old, so this page does not show them.",
       "points": [
-        "Holbrook OO9102, matte black, Prizm Grey, XL 140 mm, 6-base lens: $174.00. Prizm Black Polarized on the same model: $237.00.",
-        "Frogskins OO9013, polished black, Prizm Black, XL 137 mm, 4-base lens: $160.00. That colorway is not labeled polarized.",
-        "Oakley says both models offer polarized and Iridium lenses. Only the Holbrook polarized colorway had a price we read.",
+        "Holbrook OO9102, matte black, Prizm Grey, XL 140 mm, 6-base lens, and the Prizm Black Polarized colorway of the same model, were both read on November 15, 2026. Those prices are not shown.",
+        "Frogskins OO9013, polished black, Prizm Black, XL 137 mm, 4-base lens, was also read that day. That colorway is not labeled polarized. The price is not shown.",
+        "Oakley says both models offer polarized and Iridium lenses. Only the Holbrook polarized colorway had a price on that read, and it is no longer shown.",
         "Holbrook's page mentions metal rivets. Frogskins' page describes the frame as the 1980s tooling brought back."
       ]
     },
@@ -1171,8 +1420,8 @@
       "path": "gifts/christmas-sunglasses",
       "title": "Christmas sunglasses gifts",
       "h1": "Christmas sunglasses gifts",
-      "ids": ["ray-ban-wayfarer-rb2140", "ray-ban-aviator-rb3025", "ray-ban-round-metal-rb3447", "oakley-frogskins", "oakley-holbrook", "persol-714", "prada-pr-17ws", "gucci-gg1494s", "maui-jim-red-sands", "costa-fantail"],
-      "intro": "A Christmas short list of named models: Wayfarer, Aviator, Round Metal, Frogskins, Holbrook, Persol 714, Prada PR 17WS, Gucci GG1494S, Maui Jim Red Sands, and Costa Fantail. Prices are the November 15, 2026 reads. The rest say check today's price."
+      "ids": ["otra-yara", "otra-ila", "otra-kenny", "otra-cameron", "otra-stevie", "otra-hazel", "otra-hannah", "otra-rosie", "ray-ban-wayfarer-rb2140", "ray-ban-aviator-rb3025", "ray-ban-round-metal-rb3447", "oakley-frogskins", "oakley-holbrook", "persol-714", "prada-pr-17ws", "gucci-gg1494s", "maui-jim-red-sands", "costa-fantail"],
+      "intro": "A Christmas short list of named models, including Otra Eyewear. Otra prices were read on the Otra product page on November 30, 2026. A price last checked more than 72 hours ago is not shown."
     }
   ]
 }

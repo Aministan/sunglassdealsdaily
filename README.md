@@ -2,20 +2,21 @@
 
 Static sunglass deal pages for famous models (Ray-Ban Wayfarer, Aviator, Oakley Holbrook, Costa fishing frames, Persol 714, and others). One product page per model: the price and the buy button sit above the photo. Built by Amin Peracha.
 
-A price is stored only when that colorway's public merchant page showed the number. Otherwise the button says **Check today's price**. There are no star ratings and no invented reviews.
+A price is stored only when that colorway's public merchant page showed the number. A stored price checked more than 72 hours ago is not displayed. Otherwise the button says **Check today's price**. There are no star ratings and no invented reviews.
 
 ## Where links live
 
-Every outbound URL is in `data/links.json`, on the product. Merchants, with CJ applications pending:
+Every outbound URL is in `data/links.json`, on the product. Otra Eyewear is an approved Awin program. The other merchants still have CJ applications pending:
 
-| Store | CJ advertiser |
-| --- | --- |
-| Ray-Ban US | 3175074 |
-| Oakley US | 1463156 |
-| Sunglass Hut US | 4025749 |
-| Costa Del Mar | 5626771 |
+| Store | Network | Advertiser |
+| --- | --- | --- |
+| Otra Eyewear | Awin, tracked | 96299 (publisher 3128392) |
+| Ray-Ban US | CJ, pending | 3175074 |
+| Oakley US | CJ, pending | 1463156 |
+| Sunglass Hut US | CJ, pending | 4025749 |
+| Costa Del Mar | CJ, pending | 5626771 |
 
-`cj.click_base` is null, so the site links to the merchant's own product page with no tracking parameters. After a program is approved, set `click_base` to that advertiser's CJ click URL. The build wraps the plain product URL and adds a sid:
+`tracked` is the per-merchant Awin switch. When it is true, the build writes `https://www.awin1.com/cread.php?awinmid=<advertiser>&awinaffid=3128392&clickref=<sid>&ued=<encoded product URL>` and does not request that URL. `tracked` false keeps the plain product URL. `cj.click_base` stays null until that CJ program is approved. The sid is:
 
 `{pagetype}-{slug}-{placement}`
 

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import links
@@ -22,15 +23,32 @@ def fail(msg):
 known = set()
 for product in DATA["products"]:
     for offer in product["offers"]:
-        price = offer.get("price")
-        if isinstance(price, (int, float)) and not isinstance(price, bool):
-            known.add(f"{float(price):.2f}")
+        values = []
+        for key in ("price", "compare_at", "was", "msrp"):
+            price = offer.get(key)
+            if isinstance(price, (int, float)) and not isinstance(price, bool) and price > 0:
+                known.add(f"{float(price):.2f}")
+                values.append(float(price))
+        sale = offer.get("price")
+        regular = offer.get("compare_at")
+        if (
+            isinstance(sale, (int, float)) and not isinstance(sale, bool)
+            and isinstance(regular, (int, float)) and not isinstance(regular, bool)
+            and regular > sale > 0
+        ):
+            known.add(f"{float(regular) - float(sale):.2f}")
+
+AWIN_HREF = re.compile(
+    r"^https://www\.awin1\.com/cread\.php\?awinmid=(\d+)&awinaffid=3128392&clickref=([a-z0-9_-]+)&ued=(https%3A%2F%2F\S+)$"
+)
 
 html_files = []
 for dirpath, _, names in os.walk(OUT):
     for name in names:
         if name.endswith(".html"):
             html_files.append(os.path.join(dirpath, name))
+
+awin_hrefs = []
 
 if not html_files:
     fail("no html")
@@ -45,23 +63,35 @@ h3_re = re.compile(r"<h3>(.*?)</h3>", re.S)
 for path in html_files:
     text = open(path, encoding="utf-8").read()
     rel = os.path.relpath(path, OUT)
+    page_awin = []
+    for href in href_re.findall(text):
+        raw = html.unescape(href)
+        if "awin1.com" in raw.lower():
+            page_awin.append(raw)
+            awin_hrefs.append(raw)
+            if links.safe_request_url(raw) is not None:
+                fail(f"{rel}: validator was willing to request an awin url")
+            continue
+        if links.is_tracking_url(raw) or links.is_blocked_url(raw):
+            fail(f"{rel}: bad href {raw}")
+        if raw.startswith("http") and "sid=" in raw:
+            fail(f"{rel}: sid on a live URL before CJ approval {raw}")
+    scrubbed = text
+    for raw in page_awin:
+        scrubbed = scrubbed.replace(raw, "")
+        scrubbed = scrubbed.replace(html.escape(raw, quote=True), "")
     for host in links.TRACKING_DOMAINS + links.BLOCKED_DOMAINS:
-        if host in text.lower():
+        if host in scrubbed.lower():
             fail(f"{rel}: contains {host}")
     for match in money_re.finditer(text):
         if match.group(1) not in known:
             fail(f"{rel}: dollar {match.group(1)} is not a stored price")
-    for href in href_re.findall(text):
-        if links.is_tracking_url(href) or links.is_blocked_url(href):
-            fail(f"{rel}: bad href {href}")
     for src in img_re.findall(text):
-        if links.is_tracking_url(src) or links.is_blocked_url(src):
+        if links.is_tracking_url(src) or links.is_blocked_url(src) or "awin1.com" in src.lower():
             fail(f"{rel}: bad image {src}")
         if src.startswith("/media/products/"):
             if not os.path.isfile(os.path.join(OUT, src.lstrip("/"))):
                 fail(f"{rel}: missing hosted image {src}")
-        if href.startswith("http") and "sid=" in href:
-            fail(f"{rel}: sid on a live URL before CJ approval {href}")
     for sid in sid_re.findall(text):
         if not re.fullmatch(r"[a-z0-9_-]{1,64}", sid):
             fail(f"{rel}: bad sid {sid}")
@@ -135,6 +165,42 @@ if os.path.exists(os.path.join(OUT, "CNAME")):
 robots = open(os.path.join(OUT, "robots.txt"), encoding="utf-8").read()
 if f"Sitemap: {expected_host}/sitemap.xml" not in robots:
     fail(f"robots sitemap is not {expected_host}/sitemap.xml")
+for rule in ("Disallow: /go/", "Disallow: /out/", "Disallow: /redirect/", "Disallow: /r/"):
+    if rule not in robots:
+        fail(f"robots missing {rule}")
+
+tracked = {}
+for product in DATA["products"]:
+    row = DATA["merchants"][product["merchant"]]
+    if (row.get("network") or "").lower() == "awin" and row.get("tracked"):
+        for offer in product["offers"]:
+            tracked[offer["url"]] = str(row.get("awin_advertiser_id"))
+seen_awin = set()
+for href_value in awin_hrefs:
+    match = AWIN_HREF.match(href_value)
+    if not match:
+        fail(f"awin href does not match the deeplink format: {href_value}")
+        continue
+    mid, _clickref, ued = match.groups()
+    product_url = urllib.parse.unquote(ued)
+    if tracked.get(product_url) != mid:
+        fail(f"awin href is not a tracked product: {href_value}")
+    else:
+        seen_awin.add(product_url)
+    if links.safe_request_url(href_value) is not None:
+        fail("validator was willing to request an awin url")
+missing_awin = [url for url in tracked if url not in seen_awin]
+if missing_awin:
+    fail(f"tracked product missing an awin href: {missing_awin[0]}")
+
+for path in html_files:
+    text = open(path, encoding="utf-8").read()
+    rel = os.path.relpath(path, OUT)
+    for tag in re.findall(r"<a\b[^>]*>", text):
+        raw_tag = html.unescape(tag)
+        outbound = "awin1.com" in raw_tag.lower() or ('class="btn"' in tag and "http" in raw_tag)
+        if outbound and 'rel="sponsored nofollow noopener"' not in tag:
+            fail(f"{rel}: outbound link missing rel sponsored nofollow noopener")
 home = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
 if f'rel="canonical" href="{expected_host}/"' not in home:
     fail(f"homepage canonical is not {expected_host}/")

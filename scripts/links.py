@@ -2,8 +2,8 @@
 """Outbound link rules for SunglassDealsDaily.
 
 Scripts may read a merchant product URL as text. They must never request a
-Commission Junction (or other network) click URL. A price check, when one is
-added later, fetches the plain retailer URL stored on the product.
+Commission Junction, Awin, or other network click URL. A price check fetches
+the plain retailer URL stored on the product.
 """
 import re
 import urllib.parse
@@ -32,6 +32,9 @@ BLOCKED_DOMAINS = (
 REDIRECT_PREFIXES = ("/go/", "/out/", "/redirect/", "/r/")
 _CJ_CLICK = re.compile(r"/click-\d+-\d+")
 _SID_OK = re.compile(r"^[a-z0-9_-]{1,64}$")
+# This publisher's Awin id. Deeplink strings are built locally and never requested.
+AWIN_PUBLISHER_ID = "3128392"
+_AWIN_CLICK = "https://www.awin1.com/cread.php"
 
 
 def host_of(url):
@@ -72,6 +75,20 @@ def is_redirect_path(path):
         if path == prefix.rstrip("/") or path.startswith(prefix):
             return True
     return False
+
+
+def safe_request_url(url):
+    """A URL this repo's scripts may GET. Never a tracking URL."""
+    if not isinstance(url, str) or not url:
+        return None
+    if is_tracking_url(url) or is_blocked_url(url):
+        return None
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        return None
+    if is_redirect_path(parsed.path):
+        return None
+    return url
 
 
 def _sid_part(value):
@@ -144,8 +161,39 @@ def wrap_cj(click_base, plain_url, sid):
     return base + joiner + "url=" + urllib.parse.quote(plain_url, safe="")
 
 
+def awin_deeplink(product_url, advertiser_id, sid, publisher_id=AWIN_PUBLISHER_ID):
+    """Awin deep link string. Callers must not request the result.
+
+    https://www.awin1.com/cread.php?awinmid=<advertiser>&awinaffid=3128392&clickref=<sid>&ued=<encoded product url>
+    """
+    mid = str(advertiser_id or "").strip()
+    aff = str(publisher_id or "").strip()
+    if not mid.isdigit():
+        raise ValueError("awin advertiser id must be digits")
+    if aff != AWIN_PUBLISHER_ID:
+        raise ValueError("awin publisher id must be 3128392")
+    if not sid or not re.fullmatch(r"[a-z0-9_-]+", sid):
+        raise ValueError("awin clickref must be the existing sid")
+    if is_tracking_url(product_url) or is_blocked_url(product_url):
+        raise ValueError("refusing to wrap a tracking or blocked target")
+    query = urllib.parse.urlencode(
+        (
+            ("awinmid", mid),
+            ("awinaffid", aff),
+            ("clickref", sid),
+            ("ued", product_url),
+        )
+    )
+    return _AWIN_CLICK + "?" + query
+
+
 def outbound(url, merchant, page_type, page_slug, placement, product=""):
-    """Return (href, sid). Plain merchant URL until that merchant has a click_base."""
+    """Return (href, sid).
+
+    Plain merchant URL until that merchant is switched on.
+    CJ uses cj.click_base. Awin uses network "awin" plus tracked true.
+    This function does not request either kind of link.
+    """
     if not isinstance(url, str) or not url.startswith("https://"):
         raise ValueError(f"outbound URL must be https: {url!r}")
     if is_blocked_url(url):
@@ -153,9 +201,20 @@ def outbound(url, merchant, page_type, page_slug, placement, product=""):
     if is_tracking_url(url):
         raise ValueError(f"product URL is already a tracking link: {url}")
     sid = make_sid(page_type, page_slug, placement, product)
-    click = None
-    if isinstance(merchant, dict):
-        click = (merchant.get("cj") or {}).get("click_base") or None
+    row = merchant if isinstance(merchant, dict) else {}
+    network = (row.get("network") or "").strip().lower()
+    if network == "awin":
+        if not row.get("tracked"):
+            return url, sid
+        return awin_deeplink(
+            url,
+            row.get("awin_advertiser_id"),
+            sid,
+            row.get("awin_publisher_id") or AWIN_PUBLISHER_ID,
+        ), sid
+    if network not in ("", "cj"):
+        raise ValueError(f"unknown affiliate network: {network}")
+    click = (row.get("cj") or {}).get("click_base") or None
     if click:
         return wrap_cj(click, url, sid), sid
     return url, sid
@@ -174,4 +233,25 @@ if __name__ == "__main__":
     assert wrapped.startswith("https://www.anrdoezrs.net/click-1-2?sid=deal-oakley-holbrook-cta&url=")
     assert is_tracking_url(wrapped)
     assert is_blocked_url("https://www.amazon.com/dp/test")
+    otra = "https://www.otraeyewear.com/products/kenny-black-smoke"
+    otra_sid = "deal-otra-kenny-cta"
+    otra_expect = (
+        "https://www.awin1.com/cread.php?awinmid=96299&awinaffid=3128392"
+        "&clickref=deal-otra-kenny-cta"
+        "&ued=https%3A%2F%2Fwww.otraeyewear.com%2Fproducts%2Fkenny-black-smoke"
+    )
+    otra_on = {
+        "network": "awin",
+        "tracked": True,
+        "awin_advertiser_id": "96299",
+        "awin_publisher_id": AWIN_PUBLISHER_ID,
+    }
+    otra_off = dict(otra_on, tracked=False)
+    assert awin_deeplink(otra, "96299", otra_sid) == otra_expect
+    href, got = outbound(otra, otra_on, "deal", "otra-kenny", "cta")
+    assert href == otra_expect and got == otra_sid, href
+    assert outbound(otra, otra_off, "deal", "otra-kenny", "cta")[0] == otra
+    assert is_tracking_url(otra_expect)
+    assert safe_request_url(otra_expect) is None
+    assert safe_request_url(otra) == otra
     print("links ok", sid)
