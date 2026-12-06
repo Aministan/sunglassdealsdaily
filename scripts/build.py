@@ -1257,7 +1257,7 @@ def assert_catalog():
             if links.safe_request_url(href) is not None:
                 die(f"{p['id']}: awin url was treated as requestable")
             mid = str(row.get("awin_advertiser_id") or "")
-            if "awin1.com" not in href or f"awinmid={mid}" not in href or "awinaffid=3128392" not in href:
+            if "awin1.com" not in href or f"awinmid={mid}" not in href or "awinaffid=3177541" not in href:
                 die(f"{p['id']}: awin deeplink was not built")
             if sid not in href:
                 die(f"{p['id']}: clickref missing")

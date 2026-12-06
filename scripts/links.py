@@ -33,7 +33,7 @@ REDIRECT_PREFIXES = ("/go/", "/out/", "/redirect/", "/r/")
 _CJ_CLICK = re.compile(r"/click-\d+-\d+")
 _SID_OK = re.compile(r"^[a-z0-9_-]{1,64}$")
 # This publisher's Awin id. Deeplink strings are built locally and never requested.
-AWIN_PUBLISHER_ID = "3128392"
+AWIN_PUBLISHER_ID = "3177541"
 _AWIN_CLICK = "https://www.awin1.com/cread.php"
 
 
@@ -164,14 +164,14 @@ def wrap_cj(click_base, plain_url, sid):
 def awin_deeplink(product_url, advertiser_id, sid, publisher_id=AWIN_PUBLISHER_ID):
     """Awin deep link string. Callers must not request the result.
 
-    https://www.awin1.com/cread.php?awinmid=<advertiser>&awinaffid=3128392&clickref=<sid>&ued=<encoded product url>
+    https://www.awin1.com/cread.php?awinmid=<advertiser>&awinaffid=3177541&clickref=<sid>&ued=<encoded product url>
     """
     mid = str(advertiser_id or "").strip()
     aff = str(publisher_id or "").strip()
     if not mid.isdigit():
         raise ValueError("awin advertiser id must be digits")
     if aff != AWIN_PUBLISHER_ID:
-        raise ValueError("awin publisher id must be 3128392")
+        raise ValueError("awin publisher id must be 3177541")
     if not sid or not re.fullmatch(r"[a-z0-9_-]+", sid):
         raise ValueError("awin clickref must be the existing sid")
     if is_tracking_url(product_url) or is_blocked_url(product_url):
@@ -236,7 +236,7 @@ if __name__ == "__main__":
     otra = "https://www.otraeyewear.com/products/kenny-black-smoke"
     otra_sid = "deal-otra-kenny-cta"
     otra_expect = (
-        "https://www.awin1.com/cread.php?awinmid=96299&awinaffid=3128392"
+        "https://www.awin1.com/cread.php?awinmid=96299&awinaffid=3177541"
         "&clickref=deal-otra-kenny-cta"
         "&ued=https%3A%2F%2Fwww.otraeyewear.com%2Fproducts%2Fkenny-black-smoke"
     )

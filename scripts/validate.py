@@ -39,7 +39,7 @@ for product in DATA["products"]:
             known.add(f"{float(regular) - float(sale):.2f}")
 
 AWIN_HREF = re.compile(
-    r"^https://www\.awin1\.com/cread\.php\?awinmid=(\d+)&awinaffid=3128392&clickref=([a-z0-9_-]+)&ued=(https%3A%2F%2F\S+)$"
+    r"^https://www\.awin1\.com/cread\.php\?awinmid=(\d+)&awinaffid=3177541&clickref=([a-z0-9_-]+)&ued=(https%3A%2F%2F\S+)$"
 )
 
 html_files = []

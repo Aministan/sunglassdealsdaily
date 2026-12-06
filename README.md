@@ -10,13 +10,13 @@ Every outbound URL is in `data/links.json`, on the product. Otra Eyewear is an a
 
 | Store | Network | Advertiser |
 | --- | --- | --- |
-| Otra Eyewear | Awin, tracked | 96299 (publisher 3128392) |
+| Otra Eyewear | Awin, tracked | 96299 (publisher 3177541) |
 | Ray-Ban US | CJ, pending | 3175074 |
 | Oakley US | CJ, pending | 1463156 |
 | Sunglass Hut US | CJ, pending | 4025749 |
 | Costa Del Mar | CJ, pending | 5626771 |
 
-`tracked` is the per-merchant Awin switch. When it is true, the build writes `https://www.awin1.com/cread.php?awinmid=<advertiser>&awinaffid=3128392&clickref=<sid>&ued=<encoded product URL>` and does not request that URL. `tracked` false keeps the plain product URL. `cj.click_base` stays null until that CJ program is approved. The sid is:
+`tracked` is the per-merchant Awin switch. When it is true, the build writes `https://www.awin1.com/cread.php?awinmid=<advertiser>&awinaffid=3177541&clickref=<sid>&ued=<encoded product URL>` and does not request that URL. `tracked` false keeps the plain product URL. `cj.click_base` stays null until that CJ program is approved. The sid is:
 
 `{pagetype}-{slug}-{placement}`
 
