@@ -57,3 +57,15 @@ Then open `http://127.0.0.1:8765/`.
 ## Deploy
 
 `.github/workflows/pages.yml` builds `site/` with `SITE_URL=https://sunglassdealsdaily.com` and an empty `PATH_PREFIX`, then deploys with GitHub Actions. The custom domain is set in the repository's Pages settings. The workflow does not write a CNAME file.
+
+## Price check
+
+`scripts/refresh_prices.py` requests each plain product URL and stores a price only when that page shows one. A blocked page, a page with no price, or disagreeing prices clears the stored number. It does not request an affiliate tracking URL.
+
+`.github/workflows/refresh-prices.yml` runs every day at 11:00 UTC (06:00 US Eastern standard time) and on `workflow_dispatch`. It re-reads prices, rebuilds, commits `data/links.json` when a price changed, and deploys with GitHub Pages. Sitemap `lastmod` uses `content_updated` and each offer's price-check date, not the build clock.
+
+```bash
+python3 scripts/refresh_prices.py
+python3 scripts/build.py
+python3 scripts/validate.py
+```

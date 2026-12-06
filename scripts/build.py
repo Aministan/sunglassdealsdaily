@@ -16,6 +16,7 @@ import struct
 import sys
 import urllib.parse
 import zlib
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import links
@@ -46,6 +47,12 @@ def money(value):
 
 
 PRICE_MAX_AGE = datetime.timedelta(hours=72)
+EASTERN = ZoneInfo("America/New_York")
+CONTENT_UPDATED = str(DATA.get("content_updated") or DATA["updated"])
+if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", CONTENT_UPDATED):
+    die(f"content_updated is not a date: {CONTENT_UPDATED}")
+FEATURED_BRANDS = ("Costa Del Mar", "Persol", "Maui Jim", "Prada", "Gucci", "Otra Eyewear")
+SEASONAL_HEAD = re.compile(r"black\s*friday|cyber\s*monday", re.I)
 
 
 def stored_price(offer):
@@ -53,24 +60,74 @@ def stored_price(offer):
     return isinstance(price, (int, float)) and not isinstance(price, bool) and price > 0
 
 
-def price_is_current(offer, now=None):
-    """True when price_checked is a date and that UTC midnight is at most 72 hours ago.
+def parse_checked(value):
+    """UTC datetime for a price_checked stamp.
 
-    The stamp is a calendar day with no clock time. Midnight at the start of
-    that day is the check instant, so a date already more than 72 hours before
-    now is not shown.
+    A calendar date uses midnight UTC, which is how the 72-hour check treats a
+    day with no clock time. A full timestamp uses that instant.
     """
-    raw = offer.get("price_checked")
-    if not raw:
-        return False
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        try:
+            day = datetime.date.fromisoformat(text)
+        except ValueError:
+            return None
+        return datetime.datetime.combine(day, datetime.time.min, tzinfo=datetime.timezone.utc)
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
     try:
-        day = datetime.date.fromisoformat(raw)
+        dt = datetime.datetime.fromisoformat(text)
     except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.astimezone(datetime.timezone.utc)
+
+
+def checked_day(value):
+    if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value.strip()):
+        try:
+            return datetime.date.fromisoformat(value.strip())
+        except ValueError:
+            return None
+    dt = parse_checked(value)
+    if dt is None:
+        return None
+    return dt.astimezone(EASTERN).date()
+
+
+def checked_phrase(value):
+    day = checked_day(value)
+    if day is None:
+        return ""
+    return f"{day.strftime('%B')} {day.day}, {day.year}"
+
+
+def date_of(value):
+    day = checked_day(value)
+    return day.isoformat() if day else None
+
+
+def hub_lastmod(products=None):
+    dates = [CONTENT_UPDATED]
+    for product in products or []:
+        for offer in product.get("offers") or []:
+            found = date_of(offer.get("price_checked"))
+            if found:
+                dates.append(found)
+    return max(dates)
+
+
+def price_is_current(offer, now=None):
+    """True when price_checked is at most 72 hours before now."""
+    stamp = parse_checked(offer.get("price_checked"))
+    if stamp is None:
         return False
     now = now or datetime.datetime.now(datetime.timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=datetime.timezone.utc)
-    stamp = datetime.datetime.combine(day, datetime.time.min, tzinfo=datetime.timezone.utc)
     age = now - stamp
     return datetime.timedelta(0) <= age <= PRICE_MAX_AGE
 
@@ -121,9 +178,9 @@ def last_price_check():
     dates = []
     for product in PRODUCTS:
         for offer in product["offers"]:
-            raw = offer.get("price_checked")
-            if raw:
-                dates.append(datetime.date.fromisoformat(raw))
+            day = checked_day(offer.get("price_checked"))
+            if day:
+                dates.append(day)
     return max(dates) if dates else UPDATED
 
 
@@ -356,6 +413,7 @@ def absolute_photo(offer):
 
 
 PAGES = []
+PAGE_LASTMOD = {}
 TITLES = set()
 
 
@@ -366,7 +424,12 @@ def abs_url(path):
     return f"{BASE}{PREFIX}/{path}/"
 
 
-def page(path, title, desc, body, jsonld=None, index=True, image=None):
+def page(path, title, desc, body, jsonld=None, index=True, image=None, lastmod=None, canonical=None):
+    if SEASONAL_HEAD.search(title):
+        die(f"title mentions a finished season: {title}")
+    h1_match = re.search(r"<h1>(.*?)</h1>", body or "", re.S)
+    if h1_match and SEASONAL_HEAD.search(html.unescape(re.sub(r"<[^>]+>", "", h1_match.group(1)))):
+        die(f"h1 mentions a finished season: {h1_match.group(1)}")
     if title in TITLES:
         die(f"duplicate title: {title}")
     if len(title) > 70:
@@ -385,6 +448,7 @@ def page(path, title, desc, body, jsonld=None, index=True, image=None):
         rel = raw.strip("/")
         dest_kind = "dir"
     canon = f"{BASE}{PREFIX}/{rel}" if dest_kind == "file" else abs_url(rel)
+    canon_href = canonical or canon
     robots = "" if index else '<meta name="robots" content="noindex">'
     img = image or f"{BASE}{PREFIX}/media/og.png"
     blocks = ""
@@ -398,7 +462,7 @@ def page(path, title, desc, body, jsonld=None, index=True, image=None):
 <meta name="fo-verify" content="fdea0e55-7973-4a60-a1cb-c6f89e0981bc" />
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(canon)}">
+<link rel="canonical" href="{e(canon_href)}">
 {robots}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(NAME)}">
@@ -419,7 +483,7 @@ def page(path, title, desc, body, jsonld=None, index=True, image=None):
 <a class="logo" href="{PREFIX}/">Sunglass<span>Deals</span>Daily</a>
 <nav>
 <a href="{PREFIX}/">Deals</a>
-<a class="nav-bf" href="{PREFIX}/black-friday-sunglass-deals/">Black Friday</a>
+<a href="{PREFIX}/gifts/christmas-sunglasses/">Christmas gifts</a>
 <a href="{PREFIX}/brands/">Brands</a>
 <a href="{PREFIX}/polarized/">Polarized</a>
 <a href="{PREFIX}/fishing/">Fishing</a>
@@ -450,6 +514,7 @@ def page(path, title, desc, body, jsonld=None, index=True, image=None):
     open(dest, "w", encoding="utf-8").write(doc)
     if index:
         PAGES.append(canon)
+        PAGE_LASTMOD[canon] = lastmod or CONTENT_UPDATED
 
 
 def crumbs(items):
@@ -471,7 +536,10 @@ def crumbs(items):
 def card(product, page_type, page_slug, offer=None):
     offer = offer or lead(product)
     if priced(offer):
-        price = f'<p class="price">{money(offer["price"])}</p>'
+        price = (
+            f'<p class="price">{money(offer["price"])}</p>'
+            f'<p class="meta">Checked {e(checked_phrase(offer.get("price_checked")))}</p>'
+        )
     else:
         price = '<p class="price price-missing">Check today\'s price</p>'
     extra = ""
@@ -547,7 +615,7 @@ def price_answer(product):
         if priced(offer):
             bits.append(
                 f"{offer['label']} was {money(offer['price'])} at {merchant(product)['name']} "
-                f"on {offer.get('price_checked')}"
+                f"on {checked_phrase(offer.get('price_checked'))}"
             )
         elif stored_price(offer):
             bits.append(f"{offer['label']} has a stored price older than 72 hours, so it is not shown")
@@ -650,7 +718,7 @@ def offer_table(product, page_type, page_slug):
             ("Colorway", e(offer["label"])),
             ("Polarized", pol),
             ("Price", price),
-            ("Checked", e(offer.get("price_checked") or "")),
+            ("Checked", e(checked_phrase(offer.get("price_checked")))),
             ("Note", e(note)),
         )
         rows.append(
@@ -676,21 +744,22 @@ def render_deal(product):
         h1 = f"{name}: {money(offer['price'])}"
         desc = (
             f"{name} {code}, {offer['label']}, is {money(offer['price'])} at {merchant(product)['name']} "
-            f"as of {offer.get('price_checked') or UPDATED.isoformat()}. Other colorways can differ. No review score is shown."
+            f"as of {checked_phrase(offer.get('price_checked'))}. Other colorways can differ. No review score is shown."
         )
     else:
         title = f"{name} {code} price"
         if len(title) > 60:
             title = f"{product['name']} {code} price"
         h1 = f"{name} {code}"
+        when = checked_phrase(offer.get("price_checked")) or pretty_date(UPDATED)
         if stored_price(offer):
             desc = (
-                f"{name} {code}. {offer['label']}. The price read on {offer.get('price_checked') or UPDATED.isoformat()} "
+                f"{name} {code}. {offer['label']}. The price read on {when} "
                 f"is more than 72 hours old, so it is not shown. The button opens {merchant(product)['name']}."
             )
         else:
             desc = (
-                f"{name} {code}. {offer['label']}. We did not verify a price on {offer.get('price_checked') or UPDATED.isoformat()}, "
+                f"{name} {code}. {offer['label']}. We did not verify a price on {when}, "
                 f"so the button opens {merchant(product)['name']} for today's price."
             )
     crumb_html, crumb_ld = crumbs([
@@ -698,10 +767,10 @@ def render_deal(product):
         (f"{PREFIX}/brands/{brand_slug(product['brand'])}/", product["brand"]),
         (None, name),
     ])
-    checked = offer.get("price_checked") or UPDATED.isoformat()
+    checked = checked_phrase(offer.get("price_checked")) or pretty_date(UPDATED)
     if priced(offer):
         price_html = f'<p class="lead-price"><span class="price">{money(offer["price"])}</span></p>'
-        status = f"Price checked {checked}. This number is only the colorway below."
+        status = f"Checked {checked}. This number is only the colorway below."
         ref = reference_price(offer)
         if ref is not None and ref > float(offer["price"]):
             status += f" The same page showed {money(ref)} as the regular price."
@@ -751,6 +820,7 @@ def render_deal(product):
         body,
         [crumb_ld, product_node(product, abs_url(f"sunglasses/{slug}")), faq_ld],
         image=absolute_photo(offer),
+        lastmod=hub_lastmod([product]),
     )
 
 
@@ -799,7 +869,7 @@ def render_listing(path, title, h1, desc, intro, rows, crumb, page_type):
     ]
     faq_html, faq_ld = faq_block(faqs)
     body += faq_html
-    page(path, title, desc, body, [crumb_ld, listing_ld(rows, h1, abs_url(path)), faq_ld])
+    page(path, title, desc, body, [crumb_ld, listing_ld(rows, h1, abs_url(path)), faq_ld], lastmod=hub_lastmod(rows))
 
 
 def render_under_200():
@@ -852,27 +922,43 @@ def render_under_200():
         + ("".join(line(p, o) for p, o in polarized_priced) or "<li>None. A polarized price older than 72 hours is not shown.</li>")
         + "</ul><p class='note'>"
         + (
-            "These polarized prices were checked within 72 hours. None of them is under $200."
-            if polarized_priced
-            else "A polarized price is listed here only when it was checked within 72 hours. No such price is under $200 right now."
+            "These polarized prices were checked within 72 hours and are under $200."
+            if any(float(offer["price"]) < 200 for _product, offer in polarized_priced)
+            else (
+                "These polarized prices were checked within 72 hours. None of them is under $200."
+                if polarized_priced
+                else "A polarized price is listed here only when it was checked within 72 hours. No such price is under $200 right now."
+            )
         )
         + "</p></section>"
         + "<section class='box'><h2>Polarized, check today's price</h2><ul>"
         + "".join(line(p, o) for p, o in polarized_blank)
-        + "</ul><p>Costa did not show a price on the pages we opened, and any polarized price last checked more than 72 hours ago is not shown, so those frames are not called under $200 here.</p></section>"
+        + "</ul><p>" + (
+            "A Costa price is included above only when that product page showed one within 72 hours."
+            if any(priced(offer) for product in PRODUCTS if product["brand"] == "Costa Del Mar" for offer in product["offers"])
+            else "Costa did not show a price on the pages we opened. A polarized price last checked more than 72 hours ago is not shown, so those frames are not called under $200 here."
+        ) + "</p></section>"
         + "<section class='box'><h2>Under $200, and not labeled polarized</h2><ul>"
         + "".join(line(p, o) for p, o in under_not_pol)
         + "</ul><p>These colorways priced under $200 within the last 72 hours. The merchant page did not call the lens polarized. A polarized colorway of the same model can be a different price.</p></section>"
     )
     faqs = [
-        ("Which polarized sunglasses were under $200?", "None with a price checked in the last 72 hours. Older stored prices are not shown on this page, so they are not called under $200."),
+        ("Which polarized sunglasses were under $200?", (
+            "The polarized colorways priced under $200 are in the first list. Each number was read on the merchant page within 72 hours."
+            if any(float(offer["price"]) < 200 for _product, offer in polarized_priced)
+            else "None with a price checked in the last 72 hours. Older stored prices are not shown on this page, so they are not called under $200."
+        )),
         ("Why can one model have two prices?", "A model can have more than one colorway. Only a colorway whose price was read within 72 hours shows a number. A polarized lens and a non-polarized lens are different rows."),
-        ("Why doesn't Costa show a price?", "The Costa product pages we opened did not include a price in the text. The button opens Costa so you can see today's price."),
+        ("Why doesn't Costa show a price?" if not any(priced(offer) for product in PRODUCTS if product["brand"] == "Costa Del Mar" for offer in product["offers"]) else "Where is the Costa price?", (
+            "The Costa product pages we opened did not include a price in the text. The button opens Costa so you can see today's price."
+            if not any(priced(offer) for product in PRODUCTS if product["brand"] == "Costa Del Mar" for offer in product["offers"])
+            else "A Costa price is shown only when that product page included one within the last 72 hours."
+        )),
     ]
     faq_html, faq_ld = faq_block(faqs)
     body += faq_html
     desc = "Polarized sunglasses under $200. A price is shown only when it was read on the merchant page within the last 72 hours. No current polarized price under $200 is listed."
-    page(path, title, desc, body, [crumb_ld, faq_ld])
+    page(path, title, desc, body, [crumb_ld, faq_ld], lastmod=hub_lastmod(PRODUCTS))
 
 
 def render_vs(guide):
@@ -914,7 +1000,7 @@ def render_vs(guide):
         product_node(a, abs_url(f"sunglasses/{a['id']}")),
         product_node(b, abs_url(f"sunglasses/{b['id']}")),
         faq_ld,
-    ])
+    ], lastmod=hub_lastmod([a, b]))
 
 
 def render_home():
@@ -1062,7 +1148,7 @@ def render_brands():
         {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url("")},
         {"@type": "ListItem", "position": 2, "name": "Brands"},
     ]}
-    page("brands", "Sunglass brands", desc, body, [crumb])
+    page("brands", "Sunglass brands", desc, body, [crumb], lastmod=hub_lastmod(PRODUCTS))
     for brand in brands:
         rows = [p for p in PRODUCTS if p["brand"] == brand]
         rows.sort(key=offer_rank)
@@ -1097,7 +1183,7 @@ def write_robots_and_sitemap():
     )
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(robots)
     urls = "".join(
-        f"<url><loc>{e(u)}</loc><lastmod>{UPDATED.isoformat()}</lastmod></url>" for u in PAGES
+        f"<url><loc>{e(u)}</loc><lastmod>{e(PAGE_LASTMOD.get(u) or CONTENT_UPDATED)}</lastmod></url>" for u in PAGES
     )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1190,114 +1276,33 @@ def savings_amount(offer):
 
 
 def render_black_friday():
-    """Black Friday list. Savings sort only when a compare-at is already stored."""
+    """Keep the November URL. Title and H1 do not name that weekend. Canonical points at the Christmas gift hub."""
     path = "black-friday-sunglass-deals"
     slug = "sunglass-deals"
-    fresh = []
-    stale_rows = []
-    parked = []
-    for product in PRODUCTS:
-        for offer in product["offers"]:
-            if not stored_price(offer):
-                continue
-            note = (offer.get("availability_note") or "").lower()
-            if "unavailable" in note:
-                parked.append((product, offer))
-                continue
-            if priced(offer):
-                fresh.append((product, offer, savings_amount(offer)))
-            else:
-                stale_rows.append((product, offer))
-    with_savings = [row for row in fresh if row[2] is not None]
-    if with_savings:
-        fresh.sort(key=lambda row: (-row[2], float(row[1]["price"]), row[0]["name"]))
-        order_note = "Fresh prices are sorted by dollars off the regular price printed on that same product page. A price checked more than 72 hours ago is listed as check today's price."
-    elif fresh:
-        fresh.sort(key=lambda row: (float(row[1]["price"]), row[0]["brand"], row[0]["name"]))
-        order_note = "Prices checked within 72 hours, lowest first. A price checked more than 72 hours ago is listed as check today's price."
-    else:
-        order_note = "No stored price was checked within 72 hours. Those rows say check today's price."
-    stale_rows.sort(key=lambda row: (row[0]["brand"].lower(), row[0]["name"].lower()))
-    rows_html = []
-    for product, offer, saved in fresh:
-        save_bit = f" <span class='meta'>Save {money(saved)}</span>" if saved is not None else ""
-        rows_html.append(
-            "<tr>"
-            f"<td class='thumb'>{img_tag(product, offer, kind='thumb')}</td>"
-            f"<td><a href='{PREFIX}/sunglasses/{product['id']}/'>{e(display(product))}</a>"
-            f"<div class='meta'>{e(product['code'])}</div></td>"
-            f"<td>{e(offer['label'])}</td>"
-            f"<td><b>{money(offer['price'])}</b>{save_bit}</td>"
-            f"<td>{e(offer.get('price_checked') or UPDATED.isoformat())}</td>"
-            f"<td>{btn(product, offer, 'black-friday', slug, 'cta')}</td>"
-            "</tr>"
-        )
-    for product, offer in stale_rows:
-        rows_html.append(
-            "<tr>"
-            f"<td class='thumb'>{img_tag(product, offer, kind='thumb')}</td>"
-            f"<td><a href='{PREFIX}/sunglasses/{product['id']}/'>{e(display(product))}</a>"
-            f"<div class='meta'>{e(product['code'])}</div></td>"
-            f"<td>{e(offer['label'])}</td>"
-            f"<td><span class='price-missing'>Check today's price</span></td>"
-            f"<td>{e(offer.get('price_checked') or '')}</td>"
-            f"<td>{btn(product, offer, 'black-friday', slug, 'cta')}</td>"
-            "</tr>"
-        )
-    current = [(product, offer, saved) for product, offer, saved in fresh] + [
-        (product, offer, None) for product, offer in stale_rows
-    ]
-    parked_html = ""
-    if parked:
-        bits = []
-        for product, offer in parked:
-            bits.append(
-                f"<li><a href='{PREFIX}/sunglasses/{product['id']}/'>{e(display(product))}</a> "
-                f"The stored note says {e(offer.get('availability_note') or 'unavailable')}. "
-                "The last price check is more than 72 hours old, so the number is not shown, and it is not in the deal list.</li>"
-            )
-        parked_html = "<ul>" + "".join(bits) + "</ul>"
-    brands = []
-    seen = set()
-    for product in PRODUCTS:
-        if product["brand"] not in seen:
-            seen.add(product["brand"])
-            brands.append(product["brand"])
-    brand_html = []
-    for brand in brands:
-        items = []
-        brand_products = sorted((p for p in PRODUCTS if p["brand"] == brand), key=offer_rank)
-        for product in brand_products:
-            priced_bits = [money(o["price"]) for o in product["offers"] if priced(o)]
-            price_bit = ", ".join(priced_bits) if priced_bits else "Check today's price"
-            items.append(
-                f"<li><a href='{PREFIX}/sunglasses/{product['id']}/'>{e(display(product))} {e(product['code'])}</a> "
-                f"<span class='meta'>{e(price_bit)}</span></li>"
-            )
-        brand_html.append(
-            f"<section class='box'><h2>{e(brand)}</h2><ul>{''.join(items)}</ul>"
-            f"<p><a href='{PREFIX}/brands/{brand_slug(brand)}/'>All {e(brand)} pages</a></p></section>"
-        )
+    rows = list(PRODUCTS)
+
+    def rank(product):
+        featured = FEATURED_BRANDS.index(product["brand"]) if product["brand"] in FEATURED_BRANDS else len(FEATURED_BRANDS)
+        return (featured, offer_rank(product))
+
+    rows.sort(key=rank)
     crumb_html, crumb_ld = crumbs([
         (f"{PREFIX}/", "Home"),
-        (None, "Black Friday 2026"),
+        (None, "November 2026 archive"),
     ])
+    christmas = f"{PREFIX}/gifts/christmas-sunglasses/"
+    intro = (
+        "Black Friday 2026 sunglass deals (archive). This address stays up so older links still open. "
+        "Black Friday 2026 was November 27. Cyber Monday was November 30. This page is not a current sale."
+    )
     faqs = [
         (
-            "When is Black Friday 2026?",
-            "Friday, November 27, 2026. Cyber Monday is Monday, November 30, 2026.",
+            "Why is this address still here?",
+            "It is the November 2026 roundup. The URL stays so older links still open. December lists are on the Christmas sunglasses gifts page.",
         ),
         (
-            "Are these Black Friday prices?",
-            "No. A number is shown only when that colorway's merchant page was checked within the last 72 hours. It is not a forecast of a later sale price. Older stored prices say check today's price.",
-        ),
-        (
-            "Which pair has the biggest savings?",
-            "Savings are shown only when the same product page printed a higher regular price and the sale price was checked within 72 hours. Older prices are not shown.",
-        ),
-        (
-            "What should I expect on Black Friday?",
-            "Retailers often change prices over that weekend, and a popular color can sell through. Open the model page and then the merchant page that day. This guide does not predict a discount.",
+            "Are the numbers on this page a sale?",
+            "A number is shown only when that colorway's merchant page was checked within the last 72 hours. A higher regular price is mentioned only when that same page showed one. This page does not predict a discount.",
         ),
         (
             "Do these buttons use affiliate tracking?",
@@ -1305,42 +1310,26 @@ def render_black_friday():
         ),
     ]
     faq_html, faq_ld = faq_block(faqs)
-    intro = (
-        "Black Friday 2026 is Friday, November 27. Cyber Monday is Monday, November 30. "
-        "A price is shown only when it was checked within the last 72 hours. Older stored prices say check today's price."
-    )
+    when = checked_phrase(DATA.get("price_checked")) or pretty_date(last_price_check())
     body = (
         crumb_html
-        + "<h1>Black Friday sunglass deals 2026</h1>"
+        + "<h1>November 2026 sunglass deals (archive)</h1>"
         + f"<p class='sub'>{e(intro)}</p>"
-        + "<section class='box'><h2>Prices we can show</h2>"
-        + f"<p>{e(order_note)}</p>"
-        + "<p class='scroll-hint'>Swipe sideways to see every column.</p>"
-        + "<div class='table-scroll'><table><thead><tr><th></th><th>Model</th><th>Colorway</th><th>Stored price</th><th>Checked</th><th></th></tr></thead>"
-        + f"<tbody>{''.join(rows_html)}</tbody></table></div>"
-        + "</section>"
-        + "<h2>Deal cards</h2>"
-        + "<p class='sub'>The same colorways as the table. The photo is the one from that merchant product page, and it sits at the top of the card.</p>"
-        + "<div class='grid' id='deal-cards'>"
-        + "".join(card(product, "black-friday", slug, offer) for product, offer, _saved in current)
+        + f"<p>December lists are on <a href='{christmas}'>Christmas sunglasses gifts</a>.</p>"
+        + f"<p class='meta'>Prices checked {e(when)}.</p>"
+        + "<div class='grid'>"
+        + "".join(card(product, "black-friday", slug) for product in rows)
         + "</div>"
-        + "<h2>Shop by brand</h2>"
-        + "".join(brand_html)
-        + "<section class='box'><h2>What to expect on Black Friday</h2>"
-        + "<p>Friday, November 27, 2026 is the day most sunglass retailers run their Black Friday event. The Monday after, November 30, is Cyber Monday. Prices often move across those days, and a color that is easy to find now can be gone by the weekend.</p>"
-        + "<p>Treat the numbers above as the last price we stored, not as the price you will see on November 27. The same model is sold in more than one lens. A polarized colorway is a different row from a non-polarized one, and only a row with a stored price shows a number.</p>"
-        + "<p>Start with the brand section, open the model page, and use the button there. Otra Eyewear buttons are Awin links. The other stores still use their own product page while the CJ application is pending.</p>"
-        + "</section>"
-        + parked_html
         + faq_html
     )
-    title = "Black Friday sunglass deals (Nov 27, 2026)"
+    title = "November 2026 sunglass deals (archive)"
     desc = (
-        "Black Friday 2026 is Friday, November 27, and Cyber Monday is November 30. "
-        "A sunglass price is shown only when the merchant page was checked within 72 hours."
+        "Archive of the November 2026 sunglass roundup. December prices are on the Christmas sunglasses gifts page. "
+        "A price is shown only when the merchant page was checked within 72 hours."
     )
     items = []
-    for i, (product, offer, _saved) in enumerate(current, start=1):
+    for i, product in enumerate(rows, start=1):
+        offer = lead(product)
         if priced(offer):
             label = f"{display(product)} {offer['label']} {money(offer['price'])}"
         else:
@@ -1354,12 +1343,20 @@ def render_black_friday():
     item_list = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Stored sunglass prices ahead of Black Friday 2026",
+        "name": "November 2026 sunglass roundup",
         "url": abs_url(path),
         "itemListElement": items,
     }
-    page(path, title, desc, body, [crumb_ld, item_list, faq_ld])
-    print(f"black friday deals: {len(current)}")
+    page(
+        path,
+        title,
+        desc,
+        body,
+        [crumb_ld, item_list, faq_ld],
+        lastmod=hub_lastmod(rows),
+        canonical=abs_url("gifts/christmas-sunglasses"),
+    )
+    print(f"archive black-friday-sunglass-deals items={len(rows)}")
 
 
 def _check_price_age_rule():
@@ -1372,6 +1369,12 @@ def _check_price_age_rule():
         die("a price checked 91 hours ago should be hidden")
     if price_is_current({"price_checked": "2026-11-15"}, now):
         die("November 15 prices should be hidden")
+    if not price_is_current({"price_checked": "2026-11-30T18:00:00Z"}, now):
+        die("a timestamp from an hour ago should show")
+    if not price_is_current({"price_checked": "2026-11-27T19:01:00Z"}, now):
+        die("a timestamp 72 hours old should show")
+    if price_is_current({"price_checked": "2026-11-27T18:00:00Z"}, now):
+        die("a timestamp 73 hours old should be hidden")
 
 
 def main():
@@ -1393,15 +1396,22 @@ def main():
         if not rows:
             return None
         return min(rows, key=lambda o: float(o["price"]))
-    heroes = []
+    featured = []
     for product in PRODUCTS:
+        if product["brand"] not in FEATURED_BRANDS:
+            continue
         offer = hero_offer(product)
         if offer:
-            heroes.append((float(offer["price"]), product, offer))
-    heroes.sort(key=lambda row: row[0])
-    _, first, first_offer = heroes[0]
+            featured.append((FEATURED_BRANDS.index(product["brand"]), float(offer["price"]), product, offer))
+    featured.sort(key=lambda row: (row[0], row[1], row[2]["name"].lower()))
     priced_products = sorted((p for p in PRODUCTS if prices_of(p)), key=offer_rank)
+    other_priced = [p for p in priced_products if p["brand"] not in FEATURED_BRANDS]
     blanks = [p for p in PRODUCTS if not prices_of(p)]
+    blanks.sort(key=lambda product: (
+        FEATURED_BRANDS.index(product["brand"]) if product["brand"] in FEATURED_BRANDS else len(FEATURED_BRANDS),
+        product["brand"].lower(),
+        product["name"].lower(),
+    ))
     brands = []
     seen = set()
     for p in PRODUCTS:
@@ -1420,35 +1430,47 @@ def main():
     brands.sort(key=brand_rank)
     chips = "".join(f'<a href="{PREFIX}/brands/{brand_slug(b)}/">{e(b)}</a>' for b in brands)
     guides = "".join(f'<a href="{PREFIX}/{g["path"]}/">{e(g["title"])}</a>' for g in GUIDES)
+    checked_line = checked_phrase(DATA.get("price_checked")) or pretty_date(last_price_check())
+    lead_html = ""
+    if featured:
+        lead_row = min(featured, key=lambda row: (row[1], row[2]["name"].lower()))
+        _, _, first, first_offer = lead_row
+        lead_html = (
+            '<div class="lead-offer">'
+            '<p class="meta">Lowest current price we read on a featured frame</p>'
+            f'<p class="lead-name"><b>{e(display(first))}</b> · {e(first["code"])}</p>'
+            f'<p class="lead-price"><span class="price">{money(first_offer["price"])}</span></p>'
+            f'<p class="meta">Checked {e(checked_phrase(first_offer.get("price_checked")))}</p>'
+            f'<p class="meta">{e(first_offer["label"])} · {e(merchant(first)["name"])}</p>'
+            f'{btn(first, first_offer, "home", "index", "cta")}'
+            "</div>"
+            + also_line(first, "home", "index")
+        )
+    featured_products = [row[2] for row in featured]
     home = (
-        f'<a class="bf-banner" href="{PREFIX}/black-friday-sunglass-deals/"><strong>Black Friday 2026 sunglass deals</strong>'
-        '<span>Friday, November 27. Cyber Monday is November 30. A price older than 72 hours is not shown.</span></a>'
-        f"<h1>Prices checked {pretty_date(last_price_check())}</h1>"
-        "<p class='sub'>Each famous model has its own page. The price and the buy button sit above the photo. "
+        "<h1>Sunglass gifts for December</h1>"
+        "<p class='sub'>December prices for frames already on this site. The price and the buy button sit above the photo. "
         "A price is printed only when that colorway's merchant page showed it within the last 72 hours. Otherwise the button says check today's price.</p>"
-        '<div class="lead-offer">'
-        '<p class="meta">Lowest in-stock price we read on a merchant page</p>'
-        f'<p class="lead-name"><b>{e(display(first))}</b> · {e(first["code"])}</p>'
-        f'<p class="lead-price"><span class="price">{money(first_offer["price"])}</span></p>'
-        f'<p class="meta">{e(first_offer["label"])} · {e(merchant(first)["name"])}</p>'
-        f'{btn(first, first_offer, "home", "index", "cta")}'
-        "</div>"
-        + also_line(first, "home", "index")
+        f"<p class='meta'>Prices checked {e(checked_line)}.</p>"
+        + "<section class='box' id='christmas-gifts'><h2 style='margin-top:0'>Christmas sunglasses gifts</h2>"
+        + "<p>A December list of frames already on this site. Open the gift page, then the model page.</p>"
+        + f"<p><a href='{PREFIX}/gifts/christmas-sunglasses/'>Christmas sunglasses gifts</a></p></section>"
+        + lead_html
         + (
-            "<h2>Featured picks: Otra Eyewear</h2>"
-            f"<p class='sub'><a href='{PREFIX}/brands/otra-eyewear/'>Otra Eyewear brand page</a>. "
-            "Buy buttons on these frames are Awin links. The price was read on the Otra product page.</p>"
+            "<h2>Featured picks</h2>"
+            "<p class='sub'>Costa, Persol, Maui Jim, Prada, Gucci, and Otra Eyewear, when that product page showed a price. "
+            f"<a href='{PREFIX}/brands/otra-eyewear/'>Otra Eyewear</a> buttons are Awin links.</p>"
             "<div class='grid'>"
-            + "".join(card(p, "home", "featured") for p in priced_products if p["brand"] == "Otra Eyewear")
+            + "".join(card(p, "home", "featured") for p in featured_products)
             + "</div>"
-            if any(p["brand"] == "Otra Eyewear" for p in priced_products)
+            if featured_products
             else ""
         )
         + (
             "<h2>Other prices we could read</h2><div class='grid'>"
-            + "".join(card(p, "home", "index") for p in priced_products if p["brand"] != "Otra Eyewear")
+            + "".join(card(p, "home", "index") for p in other_priced)
             + "</div>"
-            if any(p["brand"] != "Otra Eyewear" for p in priced_products)
+            if other_priced
             else ""
         )
         + "<h2>Check today's price</h2><p class='sub'>These pages are up. Either the merchant page did not show a price, or the last check is more than 72 hours old.</p><div class='grid'>"
@@ -1457,8 +1479,8 @@ def main():
         + f"<section class='box'><h2>Guides</h2><div class='chips'>{guides}</div></section>"
     )
     desc = (
-        f"Wayfarer, Aviator, Holbrook, Frogskins, Costa, Persol 714, and other sunglass deals. "
-        "A price is shown only when the merchant page was checked within the last 72 hours. Otra Eyewear buttons are Awin links."
+        "Sunglass gifts and deals for December 2026. A price is shown only when the merchant page was checked within the last 72 hours. "
+        "Otra Eyewear buttons are Awin links."
     )
     website = {
         "@context": "https://schema.org",
@@ -1469,7 +1491,7 @@ def main():
         "publisher": {"@type": "Organization", "name": NAME, "founder": {"@type": "Person", "name": OWNER}},
     }
     # Write homepage at site/index.html by passing a sentinel path.
-    page(".", "Sunglass deals today", desc, home, [website])
+    page(".", "Sunglass gifts and deals, December 2026", desc, home, [website], lastmod=hub_lastmod(PRODUCTS))
     for product in PRODUCTS:
         render_deal(product)
     render_brands()
@@ -1519,6 +1541,7 @@ def main():
             {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url("")},
             {"@type": "ListItem", "position": 2, "name": "Gifts"},
         ]}],
+        lastmod=hub_lastmod(PRODUCTS),
     )
     render_black_friday()
     render_static()
@@ -1529,12 +1552,23 @@ def main():
 
 
 def audit_photos():
-    """Deal cards lead with the photo. A price table that precedes those cards shows the same file as a thumbnail."""
+    """Cards lead with the photo. The November archive keeps its URL and points at the Christmas hub."""
     img_re = re.compile(r"<img\b[^>]*>", re.I)
-    bf = open(os.path.join(OUT, "black-friday-sunglass-deals", "index.html"), encoding="utf-8").read()
+    title_re = re.compile(r"<title>(.*?)</title>", re.S)
+    h1_re = re.compile(r"<h1>(.*?)</h1>", re.S)
+    bf_path = os.path.join(OUT, "black-friday-sunglass-deals", "index.html")
+    bf = open(bf_path, encoding="utf-8").read()
+    for label, match in (("title", title_re.search(bf)), ("h1", h1_re.search(bf))):
+        visible = html.unescape(re.sub(r"<[^>]+>", "", match.group(1) if match else ""))
+        if SEASONAL_HEAD.search(visible):
+            die(f"archive {label} names a finished season: {visible}")
+    if "Black Friday 2026 sunglass deals (archive)" not in bf:
+        die("archive page is missing its dated label")
+    if f'rel="canonical" href="{abs_url("gifts/christmas-sunglasses")}"' not in bf:
+        die("archive canonical is not the Christmas gift hub")
     cards = re.findall(r'<article class="card">(.*?)</article>', bf, re.S)
-    if len(cards) < 16:
-        die(f"black friday cards {len(cards)} is under the priced deal count")
+    if len(cards) != len(PRODUCTS):
+        die(f"archive cards {len(cards)} != products {len(PRODUCTS)}")
     pictured = 0
     for chunk in cards:
         imgs = img_re.findall(chunk)
@@ -1542,36 +1576,35 @@ def audit_photos():
         if imgs:
             pictured += 1
             tag = imgs[0]
-            img_at = chunk.find(tag)
-            if brand_at >= 0 and img_at > brand_at:
-                die("black friday card image is not at the top")
+            if brand_at >= 0 and chunk.find(tag) > brand_at:
+                die("archive card image is not at the top")
             for needle in ('loading="lazy"', " width=", " height=", " alt="):
                 if needle not in tag:
-                    die(f"black friday card image missing {needle}: {tag}")
-        elif brand_at != 0 and not chunk.startswith("<p"):
-            die("black friday card without a photo does not start with the brand")
-    thumbs = re.findall(r'<img\b[^>]*class="row-thumb"[^>]*>', bf)
-    if len(thumbs) != pictured:
-        die(f"black friday thumbnails {len(thumbs)} != card photos {pictured}")
-    for tag in thumbs:
-        for needle in ('loading="lazy"', " width=", " height=", " alt="):
-            if needle not in tag:
-                die(f"black friday thumbnail missing {needle}: {tag}")
+                    die(f"archive card image missing {needle}: {tag}")
     for src in re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', bf):
         if links.is_tracking_url(src) or links.is_blocked_url(src):
-            die(f"black friday image is a bad URL: {src}")
+            die(f"archive image is a bad URL: {src}")
         rel = src[len(PREFIX):] if PREFIX and src.startswith(PREFIX + "/") else src
         rel = rel.lstrip("/")
         if not rel.startswith("media/products/") or not os.path.isfile(os.path.join(OUT, rel)):
-            die(f"black friday image is not a hosted file: {src}")
+            die(f"archive image is not a hosted file: {src}")
     home = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
+    home_title = html.unescape(title_re.search(home).group(1))
+    home_h1 = html.unescape(re.sub(r"<[^>]+>", "", h1_re.search(home).group(1)))
+    if SEASONAL_HEAD.search(home_title) or SEASONAL_HEAD.search(home_h1):
+        die(f"home heading names a finished season: {home_title} / {home_h1}")
+    if "Sunglass gifts and deals, December 2026" not in home_title:
+        die(f"home title is {home_title}")
+    if f'href="{PREFIX}/gifts/christmas-sunglasses/"' not in home:
+        die("home does not link the Christmas gift hub")
     for chunk in re.findall(r'<article class="card">(.*?)</article>', home, re.S):
         imgs = img_re.findall(chunk)
         if not imgs:
             continue
         if chunk.find(imgs[0]) > chunk.find('class="meta"'):
             die("home card image is not at the top")
-    print(f"photos ok: black friday cards {len(cards)}, with a photo {pictured}")
+    print(f"photos ok: archive cards {len(cards)}, with a photo {pictured}")
+
 
 
 if __name__ == "__main__":

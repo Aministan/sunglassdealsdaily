@@ -211,6 +211,37 @@ if sitemap.count("<loc>") < 40:
     fail("sitemap looks short")
 if "404" in sitemap:
     fail("404 is in the sitemap")
+if "<lastmod>" not in sitemap or sitemap.count("<lastmod>") != sitemap.count("<loc>"):
+    fail("sitemap lastmod is missing")
+for lastmod in re.findall(r"<lastmod>([^<]+)</lastmod>", sitemap):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
+        fail(f"sitemap lastmod is not a date: {lastmod}")
+
+title_re = re.compile(r"<title>(.*?)</title>", re.S)
+h1_re = re.compile(r"<h1>(.*?)</h1>", re.S)
+seasonal = re.compile(r"black\s*friday|cyber\s*monday", re.I)
+for path in html_files:
+    text = open(path, encoding="utf-8").read()
+    rel = os.path.relpath(path, OUT)
+    for label, match in (("title", title_re.search(text)), ("h1", h1_re.search(text))):
+        visible = html.unescape(re.sub(r"<[^>]+>", "", match.group(1) if match else ""))
+        if seasonal.search(visible):
+            fail(f"{rel}: {label} names a finished season: {visible}")
+
+archive = os.path.join(OUT, "black-friday-sunglass-deals", "index.html")
+if not os.path.isfile(archive):
+    fail("black friday archive URL is missing")
+else:
+    archive_html = open(archive, encoding="utf-8").read()
+    if "Black Friday 2026 sunglass deals (archive)" not in archive_html:
+        fail("archive page is missing its dated label")
+    if 'rel="canonical" href="https://sunglassdealsdaily.com/gifts/christmas-sunglasses/"' not in archive_html:
+        fail("archive canonical is not the Christmas gift hub")
+home_title = html.unescape(title_re.search(home).group(1))
+if "Sunglass gifts and deals, December 2026" not in home_title:
+    fail(f"home title is {home_title}")
+if 'href="/gifts/christmas-sunglasses/"' not in home:
+    fail("home does not link the Christmas gift hub")
 
 if errors:
     print("\n".join(errors))

@@ -1,9 +1,10 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "content_updated": "2026-12-06",
   "owner": "Amin Peracha",
   "site_name": "SunglassDealsDaily",
   "future_domain": "sunglassdealsdaily.com",
-  "price_note": "offers[].price is set only when that exact merchant product page showed the number on price_checked. A CJ product feed fills the same fields later: match merchants[].cj.advertiser_id to the feed advertiser and offers[].sku to the feed SKU. Leave price null when the feed row has no price.",
+  "price_note": "offers[].price is set only when that colorway's public merchant page showed the number on price_checked. scripts/refresh_prices.py reads plain product URLs only. A blocked page or a page with no price keeps price null. A higher compare_at is stored only when that same page shows it. Do not invent a price.",
   "feed_row": {
     "advertiser_id": "",
     "sku": "",
@@ -15,22 +16,38 @@
     "ray-ban": {
       "name": "Ray-Ban",
       "home": "https://www.ray-ban.com/usa",
-      "cj": {"advertiser_id": "3175074", "status": "application_pending", "click_base": null}
+      "cj": {
+        "advertiser_id": "3175074",
+        "status": "application_pending",
+        "click_base": null
+      }
     },
     "oakley": {
       "name": "Oakley",
       "home": "https://www.oakley.com/en-us",
-      "cj": {"advertiser_id": "1463156", "status": "application_pending", "click_base": null}
+      "cj": {
+        "advertiser_id": "1463156",
+        "status": "application_pending",
+        "click_base": null
+      }
     },
     "sunglass-hut": {
       "name": "Sunglass Hut",
       "home": "https://www.sunglasshut.com/us",
-      "cj": {"advertiser_id": "4025749", "status": "application_pending", "click_base": null}
+      "cj": {
+        "advertiser_id": "4025749",
+        "status": "application_pending",
+        "click_base": null
+      }
     },
     "costa": {
       "name": "Costa Del Mar",
       "home": "https://www.costadelmar.com/en-us",
-      "cj": {"advertiser_id": "5626771", "status": "application_pending", "click_base": null}
+      "cj": {
+        "advertiser_id": "5626771",
+        "status": "application_pending",
+        "click_base": null
+      }
     },
     "otra": {
       "name": "Otra Eyewear",
@@ -51,7 +68,11 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "wayfarer", "gift"],
+      "tags": [
+        "classic",
+        "wayfarer",
+        "gift"
+      ],
       "summary": "Ray-Ban lists this colorway as the Original Wayfarer Classic, model RB2140, in a polished black frame with G-15 green lenses. The page title gives the size as 50-22.",
       "size_line": "The linked colorway is titled 50-22 (lens width 50 mm, bridge 22 mm). Other Wayfarer sizes, if Ray-Ban still sells them, are separate colorways.",
       "lens_line": "This colorway is G-15 green. Ray-Ban also sells polarized Wayfarer colorways under the same model code; this page does not price those.",
@@ -63,12 +84,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB2140",
           "image": "/media/products/ray-ban-wayfarer-rb2140.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "The public product page opened on this date did not show a price in the page text we could read."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -80,7 +105,11 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "wayfarer", "gift"],
+      "tags": [
+        "classic",
+        "wayfarer",
+        "gift"
+      ],
       "summary": "Ray-Ban lists this colorway as the New Wayfarer Classic, model RB2132, in polished tortoise with G-15 green lenses. The page title gives the size as 55-18.",
       "size_line": "The linked colorway is titled 55-18. A New Wayfarer Flash colorway is titled 52-18, so this model is sold in more than one lens width.",
       "lens_line": "This colorway is G-15 green. Flash and polarized colorways are separate RB2132 pages.",
@@ -92,12 +121,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB2132",
           "image": "/media/products/ray-ban-new-wayfarer-rb2132.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -109,7 +142,11 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "teardrop",
-      "tags": ["classic", "aviator", "gift"],
+      "tags": [
+        "classic",
+        "aviator",
+        "gift"
+      ],
       "summary": "Ray-Ban lists the Aviator Classic as model RB3025. The linked colorway is polished Arista gold with G-15 green lenses, titled 58-14. A separate gunmetal page is titled as G-15 green polarized, also 58-14.",
       "size_line": "The gold G-15 colorway is titled 58-14. Ray-Ban also titles a polarized gunmetal Aviator Classic at 62-14, so the model is sold in more than one lens width.",
       "lens_line": "G-15 green on the gold colorway. Polarized G-15 is a different RB3025 page.",
@@ -121,12 +158,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB3025",
           "image": "/media/products/ray-ban-aviator-rb3025.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         },
         {
           "label": "Gunmetal, G-15 green polarized, 58-14",
@@ -134,12 +175,16 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB3025",
           "image": "/media/products/ray-ban-aviator-rb3025-2.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Page title says polarized. No price was readable."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -151,7 +196,10 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "browline",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Ray-Ban lists this colorway as the Clubmaster Classic, model RB3016, polished black on gold with G-15 green lenses. The page title gives the size as 51-21.",
       "size_line": "The linked colorway is titled 51-21.",
       "lens_line": "G-15 green on this colorway. Other Clubmaster lens colors are separate pages.",
@@ -163,12 +211,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB3016",
           "image": "/media/products/ray-ban-clubmaster-rb3016.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -180,7 +232,11 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "round",
-      "tags": ["classic", "polarized", "gift"],
+      "tags": [
+        "classic",
+        "polarized",
+        "gift"
+      ],
       "summary": "Ray-Ban lists this colorway as Round Metal Polarized, model RB3447, polished gold frame with black polarized lenses. The page title gives the size as 50-21.",
       "size_line": "The linked colorway is titled 50-21.",
       "lens_line": "Black polarized lenses, from the page title.",
@@ -192,12 +248,16 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB3447",
           "image": "/media/products/ray-ban-round-metal-rb3447.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -209,7 +269,10 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "round",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Ray-Ban lists this colorway as Erika Classic, model RB4171, matte rubber Havana frame with brown lenses. The page title says UNISEX and gives the size as 54-18.",
       "size_line": "The linked colorway is titled 54-18.",
       "lens_line": "Brown lenses on this colorway. Other Erika pages use gradient grey and G-15 green.",
@@ -221,12 +284,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB4171",
           "image": "/media/products/ray-ban-erika-rb4171.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -238,7 +305,9 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic"],
+      "tags": [
+        "classic"
+      ],
       "summary": "Ray-Ban lists this colorway as Justin Color Mix, model RB4165, matte rubber black with a blue mirror lens. The page title says UNISEX and gives the size as 54-16.",
       "size_line": "The linked colorway is titled 54-16.",
       "lens_line": "Blue mirror on this colorway.",
@@ -250,12 +319,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB4165",
           "image": "/media/products/ray-ban-justin-rb4165.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -267,7 +340,10 @@
       "merchant": "ray-ban",
       "audience": "unisex",
       "shape": "hex",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Ray-Ban lists this colorway as Hexagonal, model RB3548, in gold with G-15 green lenses. The page title says UNISEX. It does not print a lens-bridge size in the title we read.",
       "size_line": "The G-15 gold page title does not state a lens width. A different RB3548 page (clear blue-light lenses) is coded 51-21; that size is not assumed for this sunglass colorway.",
       "lens_line": "G-15 green on the linked colorway.",
@@ -279,12 +355,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RB3548",
           "image": "/media/products/ray-ban-hexagonal-rb3548.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "No price was readable on the public page text we opened."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -296,37 +376,49 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "sport", "gift"],
+      "tags": [
+        "classic",
+        "sport",
+        "gift"
+      ],
       "summary": "Oakley describes Holbrook as a square O Matter frame with metal rivets, a 6-base lens, and Prizm lens options. The matte black / Prizm Grey colorway and the matte black / Prizm Black Polarized colorway are both OO9102, size XL (140 mm).",
       "size_line": "Oakley lists both linked colorways as XL (140 mm), regular high-bridge fit.",
-      "lens_line": "Prizm Grey (17% light transmission, category 3, polycarbonate) on the $174 colorway. Prizm Black Polarized (11% light transmission) on the $237 colorway. Oakley says polarized and Iridium options are available.",
-      "polarized_line": "The $174 colorway is Prizm Grey and is not labeled polarized. The $237 colorway is labeled Prizm Black Polarized.",
+      "lens_line": "Prizm Grey (17% light transmission, category 3, polycarbonate) on the colorway. Prizm Black Polarized (11% light transmission) on the colorway. Oakley says polarized and Iridium options are available.",
+      "polarized_line": "The colorway is Prizm Grey and is not labeled polarized. The colorway is labeled Prizm Black Polarized.",
       "offers": [
         {
           "label": "Matte black, Prizm Grey",
           "url": "https://www.oakley.com/en-us/product/W0OO9102",
           "polarized": false,
-          "price": 174.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9102",
           "image": "/media/products/oakley-holbrook.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $174.00 on this colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         },
         {
           "label": "Matte black, Prizm Black Polarized",
           "url": "https://www.oakley.com/en-us/product/W0OO9102?variant=888392260109",
           "polarized": true,
-          "price": 237.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9102",
           "image": "/media/products/oakley-holbrook-2.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $237.00 on this polarized colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -338,24 +430,31 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Oakley describes Frogskins as the square lifestyle frame brought back from the original 1980s tooling. The linked colorway is polished black with Prizm Black lenses, size XL (137 mm), 4-base lens geometry.",
       "size_line": "Oakley lists this colorway as XL (137 mm).",
       "lens_line": "Prizm Black, 11% light transmission, category 3, polycarbonate. Oakley says polarized and Iridium options are available on the model.",
-      "polarized_line": "The $160 colorway is Prizm Black and is not labeled polarized. A polarized Frogskins colorway was not priced on this check.",
+      "polarized_line": "The colorway is Prizm Black and is not labeled polarized. A polarized Frogskins colorway was not priced on this check.",
       "offers": [
         {
           "label": "Polished black, Prizm Black",
           "url": "https://www.oakley.com/en-us/product/W0OO9013",
           "polarized": false,
-          "price": 160.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9013",
           "image": "/media/products/oakley-frogskins.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $160.00 on this colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -367,8 +466,10 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "shield",
-      "tags": ["sport"],
-      "summary": "Oakley describes Sutro as a high-wrap sport shield inspired by urban cycling, in lightweight O Matter with Unobtainium nosepads and Prizm lenses. The linked colorway is polished black with Prizm Sapphire, and Oakley showed $203.00.",
+      "tags": [
+        "sport"
+      ],
+      "summary": "Oakley describes Sutro as a high-wrap sport shield inspired by urban cycling, in lightweight O Matter with Unobtainium nosepads and Prizm lenses. The linked colorway is polished black with Prizm Sapphire, and Oakley showed.",
       "size_line": "Oakley lists the fit as wide, high-bridge. The page does not print a millimeter frame width in the size line we read.",
       "lens_line": "Prizm Sapphire, 12% light transmission, category 3, grey base, polycarbonate.",
       "polarized_line": "This colorway is not labeled polarized. Oakley's sun-lens copy on the page says polarized lenses are part of the wider lens range.",
@@ -377,14 +478,18 @@
           "label": "Polished black, Prizm Sapphire",
           "url": "https://www.oakley.com/en-us/product/W0OO9406",
           "polarized": false,
-          "price": 203.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9406",
           "image": "/media/products/oakley-sutro.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $203.00 and marked the colorway Most Wanted."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -396,7 +501,9 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "shield",
-      "tags": ["sport"],
+      "tags": [
+        "sport"
+      ],
       "summary": "Oakley describes Sutro Lite S as a smaller semi-rimless Sutro Lite, size M (130 mm), for a smaller face. The linked colorway is matte black with Prizm Black lenses. This file does not store a price for it.",
       "size_line": "The product page titles this colorway Sutro Lite S and the extracted size line says M (130 mm).",
       "lens_line": "Prizm Black on the linked colorway.",
@@ -408,12 +515,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9496",
           "image": "/media/products/oakley-sutro-lite-s.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Price left blank. The number in a search extract was not stored, because this row was not given the same direct page read as the priced Oakley colorways."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -425,24 +536,30 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "shield",
-      "tags": ["sport"],
-      "summary": "Oakley describes Radar EV Path as the taller-lens Radar for a wider upper view, in O Matter with Unobtainium earsocks and nosepads. The linked colorway is polished black with Prizm Black lenses, size XL (138 mm). Oakley showed $244.00.",
+      "tags": [
+        "sport"
+      ],
+      "summary": "Oakley describes Radar EV Path as the taller-lens Radar for a wider upper view, in O Matter with Unobtainium earsocks and nosepads. The linked colorway is polished black with Prizm Black lenses, size XL (138 mm).",
       "size_line": "Oakley lists this colorway as XL (138 mm), regular high-bridge fit.",
       "lens_line": "Prizm Black, 11% light transmission, category 3. Oakley says polarized and Iridium options are available, and a hard case is included.",
-      "polarized_line": "The $244 colorway is Prizm Black and is not labeled polarized.",
+      "polarized_line": "The colorway is Prizm Black and is not labeled polarized.",
       "offers": [
         {
           "label": "Polished black, Prizm Black",
           "url": "https://www.oakley.com/en-us/product/W0OO9208",
           "polarized": false,
-          "price": 244.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9208",
           "image": "/media/products/oakley-radar-ev-path.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $244.00 on this colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -454,24 +571,30 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["sport"],
-      "summary": "Oakley describes Flak 2.0 XL as a sport frame with a taller lens and 8.75-base geometry, O Matter, Unobtainium earsocks and nosepads. The linked colorway is matte black with Prizm Black lenses. Oakley showed $214.00. The fit line says narrow, high-bridge.",
+      "tags": [
+        "sport"
+      ],
+      "summary": "Oakley describes Flak 2.0 XL as a sport frame with a taller lens and 8.75-base geometry, O Matter, Unobtainium earsocks and nosepads. The linked colorway is matte black with Prizm Black lenses. The fit line says narrow, high-bridge.",
       "size_line": "The fit line on this colorway says narrow, high-bridge. Oakley calls it the XL edition.",
       "lens_line": "Prizm Black, 11% light transmission, category 3, polycarbonate. Polarized and Iridium options are listed as available. A soft vault is included.",
-      "polarized_line": "The $214 colorway is Prizm Black and is not labeled polarized.",
+      "polarized_line": "The colorway is Prizm Black and is not labeled polarized.",
       "offers": [
         {
           "label": "Matte black, Prizm Black",
           "url": "https://www.oakley.com/en-us/product/W0OO9188",
           "polarized": false,
-          "price": 214.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9188",
           "image": "/media/products/oakley-flak-2-xl.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $214.00 on this colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -483,24 +606,31 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["classic", "sport"],
-      "summary": "Oakley calls Gascan its first high-wrap lifestyle shape, with straight lines and a toric lens, in O Matter. The linked colorway is matte grey ink with Prizm Sapphire, size S (127 mm). Oakley showed $112.00 and labeled the colorway Last Chance.",
+      "tags": [
+        "classic",
+        "sport"
+      ],
+      "summary": "Oakley calls Gascan its first high-wrap lifestyle shape, with straight lines and a toric lens, in O Matter. The linked colorway is matte grey ink with Prizm Sapphire, size S (127 mm).",
       "size_line": "Oakley lists this colorway as S (127 mm), regular high-bridge fit.",
       "lens_line": "Prizm Sapphire, 12% light transmission, category 3. Oakley says polarized and Iridium options are available. The page says this product is excluded from promo codes.",
-      "polarized_line": "The $112 colorway is Prizm Sapphire and is not labeled polarized.",
+      "polarized_line": "The colorway is Prizm Sapphire and is not labeled polarized.",
       "offers": [
         {
           "label": "Matte grey ink, Prizm Sapphire",
           "url": "https://www.oakley.com/en-us/product/W0OO9014",
           "polarized": false,
-          "price": 112.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9014",
           "image": "/media/products/oakley-gascan.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $112.00 and the label Last Chance."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -512,24 +642,30 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "shield",
-      "tags": ["sport"],
-      "summary": "Oakley describes Jawbreaker as a cycling shield with Switchlock lens changes and temples that adjust to three lengths. The linked colorway is matte black with Prizm Road lenses, size L (136 mm). Oakley showed $268.00.",
+      "tags": [
+        "sport"
+      ],
+      "summary": "Oakley describes Jawbreaker as a cycling shield with Switchlock lens changes and temples that adjust to three lengths. The linked colorway is matte black with Prizm Road lenses, size L (136 mm).",
       "size_line": "Oakley lists this colorway as L (136 mm), wide high-bridge fit.",
       "lens_line": "Prizm Road, 20% light transmission, medium light, rose base, category 3. A soft vault is included. Polarized and Iridium options are listed as available.",
-      "polarized_line": "The $268 colorway is Prizm Road and is not labeled polarized.",
+      "polarized_line": "The colorway is Prizm Road and is not labeled polarized.",
       "offers": [
         {
           "label": "Matte black, Prizm Road",
           "url": "https://www.oakley.com/en-us/product/W0OO9290",
           "polarized": false,
-          "price": 268.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9290",
           "image": "/media/products/oakley-jawbreaker.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $268.00 on this colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -541,8 +677,10 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["sport"],
-      "summary": "Oakley describes Half Jacket 2.0 as a sport frame with interchangeable lenses and 8.75-base geometry. The linked colorway is polished black with Black Iridium lenses. Oakley showed $71.00 and the line \"Unavailable online, shop similar.\"",
+      "tags": [
+        "sport"
+      ],
+      "summary": "Oakley describes Half Jacket 2.0 as a sport frame with interchangeable lenses and 8.75-base geometry. The linked colorway is polished black with Black Iridium lenses.",
       "size_line": "Oakley lists the size as L on this colorway.",
       "lens_line": "Black Iridium, 11% light transmission, category 3, polycarbonate. The page says this product is excluded from promo codes.",
       "polarized_line": "This colorway is Black Iridium, not labeled polarized. The Half Jacket 2.0 XL page is a different model code and does have a polarized colorway.",
@@ -551,15 +689,18 @@
           "label": "Polished black, Black Iridium",
           "url": "https://www.oakley.com/en-us/product/W0OO9144",
           "polarized": false,
-          "price": 71.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9144",
           "image": "/media/products/oakley-half-jacket-2.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $71.00 and said unavailable online.",
-          "availability_note": "Unavailable online"
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -571,8 +712,12 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["sport", "polarized", "fishing"],
-      "summary": "Oakley describes Half Jacket 2.0 XL as the interchangeable-lens sport frame in a size M (130 mm). The linked colorway is matte black with Prizm Deep Water Polarized lenses. Oakley showed $225.00.",
+      "tags": [
+        "sport",
+        "polarized",
+        "fishing"
+      ],
+      "summary": "Oakley describes Half Jacket 2.0 XL as the interchangeable-lens sport frame in a size M (130 mm). The linked colorway is matte black with Prizm Deep Water Polarized lenses.",
       "size_line": "Oakley lists this colorway as M (130 mm), narrow high-bridge fit.",
       "lens_line": "Prizm Deep Water Polarized, 12% light transmission, bright light, rose base, category 3.",
       "polarized_line": "Yes. The lens name on this colorway is Prizm Deep Water Polarized.",
@@ -581,14 +726,18 @@
           "label": "Matte black, Prizm Deep Water Polarized",
           "url": "https://www.oakley.com/en-us/product/W0OO9154",
           "polarized": true,
-          "price": 225.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9154",
           "image": "/media/products/oakley-half-jacket-2-xl.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $225.00 on this polarized colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -600,24 +749,30 @@
       "merchant": "oakley",
       "audience": "unisex",
       "shape": "round",
-      "tags": ["classic"],
-      "summary": "Oakley describes Latch as a rounded frame with a keyhole bridge and a clip hinge that latches onto a shirt. The linked colorway is matte brown tortoise with Prizm Black lenses, size L (134 mm). Oakley showed $196.00.",
+      "tags": [
+        "classic"
+      ],
+      "summary": "Oakley describes Latch as a rounded frame with a keyhole bridge and a clip hinge that latches onto a shirt. The linked colorway is matte brown tortoise with Prizm Black lenses, size L (134 mm).",
       "size_line": "Oakley lists this colorway as L (134 mm), regular high-bridge fit.",
       "lens_line": "Prizm Black, 11% light transmission, category 3. Oakley says polarized and Iridium options are available. The frame shape on this colorway is listed as round.",
-      "polarized_line": "The $196 colorway is Prizm Black and is not labeled polarized.",
+      "polarized_line": "The colorway is Prizm Black and is not labeled polarized.",
       "offers": [
         {
           "label": "Matte brown tortoise, Prizm Black",
           "url": "https://www.oakley.com/en-us/product/W0OO9265",
           "polarized": false,
-          "price": 196.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "OO9265",
           "image": "/media/products/oakley-latch.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Oakley showed $196.00 on this colorway."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -629,7 +784,11 @@
       "merchant": "costa",
       "audience": "men",
       "shape": "rectangle",
-      "tags": ["fishing", "polarized", "sport"],
+      "tags": [
+        "fishing",
+        "polarized",
+        "sport"
+      ],
       "summary": "Costa describes Fantail as the smaller kin of the Blackfin, a co-molded fishing frame. The linked colorway is size M, Blackout frame, blue mirror polarized glass, item TF 01 OBMGLP. Costa says it sells only polarized sunglasses.",
       "size_line": "Size M. Costa's chart for this colorway: frame width 131 mm, bridge 14 mm, lens width 59.2 mm, lens height 38.8 mm, temple 127 mm.",
       "lens_line": "Blue mirror polarized glass (580G), 10% light transmission, lens category 3P, 8-base decentered. Grey polycarbonate is offered as another material on the same page.",
@@ -641,10 +800,14 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "TF 01 OBMGLP",
           "image": null,
-          "note": "The Costa product page we opened did not show a price in the text."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -656,7 +819,11 @@
       "merchant": "costa",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["fishing", "polarized", "sport"],
+      "tags": [
+        "fishing",
+        "polarized",
+        "sport"
+      ],
       "summary": "Costa describes Reefton as a large freshwater-fishing frame with co-molded temples, Hydrolite pads, and cam-action spring hinges. The linked colorway is XL, Blackout, blue mirror polarized glass, item RFT 01 OBMGLP.",
       "size_line": "Size XL. Costa's chart: frame width 137.8 mm, bridge 15 mm, lens width 63.5 mm, lens height 43.1 mm, temple 115 mm.",
       "lens_line": "Blue mirror polarized glass, grey base, 10% light transmission, category 3P. The page also offers polarized polycarbonate.",
@@ -668,10 +835,14 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "RFT 01 OBMGLP",
           "image": null,
-          "note": "The Costa product page we opened did not show a price in the text."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -683,7 +854,12 @@
       "merchant": "costa",
       "audience": "men",
       "shape": "rectangle",
-      "tags": ["fishing", "polarized", "sport", "gift"],
+      "tags": [
+        "fishing",
+        "polarized",
+        "sport",
+        "gift"
+      ],
       "summary": "Costa names Jose for angler Jose Wejebe and describes it as a men's sport-fishing frame. The linked colorway is size L, Blackout, blue mirror polarized glass, item JO 01 OBMGLP.",
       "size_line": "Size L. Costa's chart: frame width 135 mm, bridge 16 mm, lens width 61.8 mm, lens height 38 mm, temple 130 mm.",
       "lens_line": "Blue mirror polarized glass, 8-base decentered, category 3P.",
@@ -695,10 +871,14 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "JO 01 OBMGLP",
           "image": null,
-          "note": "The Costa product page we opened did not show a price in the text."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -710,7 +890,11 @@
       "merchant": "costa",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["fishing", "polarized", "sport"],
+      "tags": [
+        "fishing",
+        "polarized",
+        "sport"
+      ],
       "summary": "Costa describes Jose PRO as the Jose frame with six PRO Series additions for sweat, fog, and retention. The linked colorway is size L, midnight blue, blue mirror polarized glass.",
       "size_line": "Size L. Costa's chart: frame width 134 mm, bridge 16 mm, lens width 62 mm, lens height 40.7 mm, temple 128 mm.",
       "lens_line": "Blue mirror polarized glass, 10% light transmission, category 3P, 8-base decentered.",
@@ -722,10 +906,14 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "6S9106",
           "image": null,
-          "note": "The Costa product page we opened did not show a price in the text."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -737,7 +925,11 @@
       "merchant": "costa",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["fishing", "polarized", "sport"],
+      "tags": [
+        "fishing",
+        "polarized",
+        "sport"
+      ],
       "summary": "Costa describes Tuna Alley PRO as the Tuna Alley frame with venting, sweat channels, Hydrolite rubber, adjustable nose pads, hooding, side shields, and keeper slots. The linked colorway is size L, matte black, gray silver mirror polarized glass.",
       "size_line": "Size L. Costa's chart: frame width 136 mm, bridge 16 mm, lens width 60.3 mm, lens height 42.3 mm, temple 123 mm. Nose pads are adjustable.",
       "lens_line": "Gray silver mirror polarized glass, category 3P, 8-base decentered.",
@@ -749,10 +941,14 @@
           "polarized": true,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "6S9105",
           "image": null,
-          "note": "The Costa product page we opened did not show a price in the text."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -764,8 +960,11 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["polarized", "gift"],
-      "summary": "Sunglass Hut lists Maui Jim Peahi as an XXL frame, 65-19, in black with grey lenses, and marks the colorway Polarized. Sunglass Hut showed $289.00. Maui Jim is not a separate CJ merchant on this site, so the link is the Sunglass Hut product page.",
+      "tags": [
+        "polarized",
+        "gift"
+      ],
+      "summary": "Sunglass Hut lists Maui Jim Peahi as an XXL frame, 65-19, in black with grey lenses, and marks the colorway Polarized. Maui Jim is not a separate CJ merchant on this site, so the link is the Sunglass Hut product page.",
       "size_line": "Sunglass Hut titles this colorway XXL (65-19).",
       "lens_line": "Grey lenses. The page says Polarized. Other Peahi colorways on Sunglass Hut use blue or copper lenses.",
       "polarized_line": "Yes. Sunglass Hut labels this colorway Polarized.",
@@ -774,14 +973,18 @@
           "label": "Black, grey polarized, 65-19",
           "url": "https://www.sunglasshut.com/us/maui-jim/mj000321-603429012595",
           "polarized": true,
-          "price": 289.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "MJ000321",
           "image": "/media/products/maui-jim-peahi.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Sunglass Hut showed $289.00."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -793,8 +996,11 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["polarized", "gift"],
-      "summary": "Sunglass Hut lists Maui Jim Red Sands as a size L frame, 59-17, tortoise with copper lenses, and marks the colorway Polarized. Sunglass Hut showed $259.00.",
+      "tags": [
+        "polarized",
+        "gift"
+      ],
+      "summary": "Sunglass Hut lists Maui Jim Red Sands as a size L frame, 59-17, tortoise with copper lenses, and marks the colorway Polarized.",
       "size_line": "Sunglass Hut titles this colorway L (59-17).",
       "lens_line": "Copper lenses. The page says Polarized.",
       "polarized_line": "Yes. Sunglass Hut labels this colorway Polarized.",
@@ -803,14 +1009,18 @@
           "label": "Tortoise, copper polarized, 59-17",
           "url": "https://www.sunglasshut.com/us/maui-jim/mj000452-603429032661",
           "polarized": true,
-          "price": 259.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "MJ000452",
           "image": "/media/products/maui-jim-red-sands.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Sunglass Hut showed $259.00."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -822,8 +1032,11 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "teardrop",
-      "tags": ["classic", "gift"],
-      "summary": "Sunglass Hut lists the Persol 714 Original in a size L, 54-21, tortoise frame with green lenses. Sunglass Hut showed $452.00 and said the colorway is online only, with other color variants on the page.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Sunglass Hut lists the Persol 714 Original in a size L, 54-21, tortoise frame with green lenses. Sunglass Hut showed and said the colorway is online only, with other color variants on the page.",
       "size_line": "The linked colorway is titled L (54-21). Sunglass Hut also lists an M (52-21) 714; that size was not priced in this file.",
       "lens_line": "Green lenses on this tortoise colorway.",
       "polarized_line": "The page we opened does not label this colorway polarized.",
@@ -832,14 +1045,18 @@
           "label": "Tortoise, green, 54-21",
           "url": "https://www.sunglasshut.com/us/persol/po0714-713132010778",
           "polarized": false,
-          "price": 452.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "PO0714",
           "image": "/media/products/persol-714.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Sunglass Hut showed $452.00."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -851,8 +1068,11 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
-      "summary": "Sunglass Hut lists the Persol 649 Original in a size L, 56-20, blue frame with grey lenses. Sunglass Hut showed $363.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Sunglass Hut lists the Persol 649 Original in a size L, 56-20, blue frame with grey lenses.",
       "size_line": "The linked colorway is titled L (56-20).",
       "lens_line": "Grey lenses on this blue frame.",
       "polarized_line": "The page we opened does not label this colorway polarized.",
@@ -861,14 +1081,18 @@
           "label": "Blue, grey, 56-20",
           "url": "https://www.sunglasshut.com/us/persol/po0649-8056262571125",
           "polarized": false,
-          "price": 363.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "PO0649",
           "image": "/media/products/persol-649.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Sunglass Hut showed $363.00."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -880,8 +1104,11 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
-      "summary": "Sunglass Hut lists Prada PR 17WS in a size S, 49-20, white frame with brown lenses. Sunglass Hut showed $548.00 and lists many other color variants on the model.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Sunglass Hut lists Prada PR 17WS in a size S, 49-20, white frame with brown lenses. Sunglass Hut showed and lists many other color variants on the model.",
       "size_line": "The linked colorway is titled S (49-20).",
       "lens_line": "Brown lenses on this white frame.",
       "polarized_line": "The page we opened does not label this colorway polarized.",
@@ -890,14 +1117,18 @@
           "label": "White, brown, 49-20",
           "url": "https://www.sunglasshut.com/us/prada/pr-17ws-8056262511442",
           "polarized": false,
-          "price": 548.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "PR 17WS",
           "image": "/media/products/prada-pr-17ws.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Sunglass Hut showed $548.00."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -909,7 +1140,10 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Sunglass Hut lists Prada PR 19ZS in a size M, 55-17, black frame with grey lenses, and marks the model a best seller on the page title area. The price is left blank here because this row was not given the same direct page read as PR 17WS.",
       "size_line": "The page title says M (55-17).",
       "lens_line": "Grey lenses and a black frame, from the page title.",
@@ -921,12 +1155,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "PR 19ZS",
           "image": "/media/products/prada-pr-19zs.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Open the Sunglass Hut page for today's price."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -938,7 +1176,10 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Sunglass Hut lists Prada PR 06YS in a size M, 53-21, black frame with grey lenses. The page title calls it a best seller and online only. The price is left blank here.",
       "size_line": "The page title says M (53-21).",
       "lens_line": "Grey lenses and a black frame, from the page title.",
@@ -950,12 +1191,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "PR 06YS",
           "image": "/media/products/prada-pr-06ys.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Open the Sunglass Hut page for today's price."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -967,7 +1212,10 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
+      "tags": [
+        "classic",
+        "gift"
+      ],
       "summary": "Sunglass Hut lists Prada PR 65ZS in a size L, 55-20, gold frame with grey lenses. The page title calls it a best seller. The price is left blank here.",
       "size_line": "The page title says L (55-20).",
       "lens_line": "Grey lenses and a gold frame, from the page title.",
@@ -979,12 +1227,16 @@
           "polarized": false,
           "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "PR 65ZS",
           "image": "/media/products/prada-pr-65zs.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Open the Sunglass Hut page for today's price."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -996,8 +1248,11 @@
       "merchant": "sunglass-hut",
       "audience": "unisex",
       "shape": "square",
-      "tags": ["classic", "gift"],
-      "summary": "Sunglass Hut lists Gucci GG1494S in a size M, 57-17, tortoise frame with blue lenses. Sunglass Hut showed $530.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Sunglass Hut lists Gucci GG1494S in a size M, 57-17, tortoise frame with blue lenses.",
       "size_line": "The linked colorway is titled M (57-17).",
       "lens_line": "Blue lenses on this tortoise frame.",
       "polarized_line": "The page we opened does not label this colorway polarized.",
@@ -1006,14 +1261,18 @@
           "label": "Tortoise, blue, 57-17",
           "url": "https://www.sunglasshut.com/us/gucci/gc002214-889652470764",
           "polarized": false,
-          "price": 530.00,
+          "price": null,
           "currency": "USD",
-          "price_checked": "2026-11-15",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "GG1494S",
           "image": "/media/products/gucci-gg1494s.jpg",
           "image_width": 600,
           "image_height": 300,
-          "note": "Sunglass Hut showed $530.00."
+          "note": "The merchant page could not be read on this check, so no price is stored.",
+          "price_status": "blocked",
+          "compare_at": null,
+          "in_stock": null,
+          "price_source": null
         }
       ]
     },
@@ -1025,8 +1284,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "cateye",
-      "tags": ["classic", "gift"],
-      "summary": "Otra describes Kenny in black as a slim cat-eye with a black frame and smoke-tinted lenses. On November 30, 2026 the product page showed a sale price of $45.50 and a regular price of $65.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Otra describes Kenny in black as a slim cat-eye with a black frame and smoke-tinted lenses.",
       "size_line": "Otra lists frame width 145 mm (5.70 in), frame height 36.5 mm (1.43 in), and nose gap 19 mm (0.74 in).",
       "lens_line": "The page lists the lens colour as Smoke and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "The Kenny page does not say whether this lens is polarized.",
@@ -1035,15 +1297,18 @@
           "label": "Black, smoke",
           "url": "https://www.otraeyewear.com/products/kenny-black-smoke",
           "polarized": null,
-          "price": 45.50,
-          "compare_at": 65.00,
+          "price": 65.0,
+          "compare_at": null,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "KEN-BLKSMK-151",
           "image": "/media/products/otra-kenny.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+          "note": "The product page showed $65.00.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1055,8 +1320,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "teardrop",
-      "tags": ["aviator", "gift"],
-      "summary": "Otra calls this Stevie colorway an oversized aviator in black with olive lenses. On November 30, 2026 the product page showed $45.50, with a regular price of $65.00.",
+      "tags": [
+        "aviator",
+        "gift"
+      ],
+      "summary": "Otra calls this Stevie colorway an oversized aviator in black with olive lenses.",
       "size_line": "Otra lists frame width 143 mm (5.6 in), frame height 56.1 mm (2.2 in), and nose gap 14 mm (0.5 in).",
       "lens_line": "The page lists the lens colour as Olive and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "Otra's page says these lenses are not polarized.",
@@ -1065,15 +1333,18 @@
           "label": "Black, olive",
           "url": "https://www.otraeyewear.com/products/stevie-black-1",
           "polarized": false,
-          "price": 45.50,
-          "compare_at": 65.00,
+          "price": 65.0,
+          "compare_at": null,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "STEV-BLKOLV-361",
           "image": "/media/products/otra-stevie.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+          "note": "The product page showed $65.00.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1085,8 +1356,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "round",
-      "tags": ["classic", "gift"],
-      "summary": "Otra describes Rosie in black as a slim oval metal frame with smoke lenses. On November 30, 2026 the product page showed $49.00, with a regular price of $70.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Otra describes Rosie in black as a slim oval metal frame with smoke lenses.",
       "size_line": "Otra lists frame width 138 mm (5.4 in), frame height 34.7 mm (1.36 in), and nose gap 20 mm (0.8 in).",
       "lens_line": "The page lists the lens colour as Smoke and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "The Rosie page does not say whether this lens is polarized.",
@@ -1095,15 +1369,18 @@
           "label": "Black, smoke",
           "url": "https://www.otraeyewear.com/products/rosie-black",
           "polarized": null,
-          "price": 49.00,
-          "compare_at": 70.00,
+          "price": 70.0,
+          "compare_at": null,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "ROS-BLKSMK-461",
           "image": "/media/products/otra-rosie.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $49.00. The same page showed $70.00 as the regular price."
+          "note": "The product page showed $70.00.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1115,8 +1392,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "rectangle",
-      "tags": ["classic", "gift"],
-      "summary": "Otra describes Ila in gold as small rectangular sunglasses in polished gold metal with brown lenses. On November 30, 2026 the product page showed $30.00, with a regular price of $70.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Otra describes Ila in gold as small rectangular sunglasses in polished gold metal with brown lenses.",
       "size_line": "Otra lists frame width 144.7 mm (5.7 in), frame height 36 mm (1.4 in), and nose gap 20 mm (0.8 in).",
       "lens_line": "The page lists the lens colour as Brown and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "Otra's page says these lenses are non-polarized.",
@@ -1125,15 +1405,18 @@
           "label": "Gold, brown",
           "url": "https://www.otraeyewear.com/products/ila-gold",
           "polarized": false,
-          "price": 30.00,
-          "compare_at": 70.00,
+          "price": 30.0,
+          "compare_at": 70.0,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "ILA-GLDBRN-038",
           "image": "/media/products/otra-ila.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $30.00. The same page showed $70.00 as the regular price."
+          "note": "The product page showed $30.00. The same page showed $70.00 as the regular price.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1145,8 +1428,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "cateye",
-      "tags": ["classic", "gift"],
-      "summary": "Otra describes Hazel in black as a rounded thin cat-eye in polished black with smoke lenses. On November 30, 2026 the product page showed $45.50, with a regular price of $65.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Otra describes Hazel in black as a rounded thin cat-eye in polished black with smoke lenses.",
       "size_line": "Otra lists frame width 145 mm (5.7 in), frame height 34.3 mm (1.3 in), and nose gap 19 mm (0.7 in).",
       "lens_line": "The page lists the lens colour as Smoke and lens category 3. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "The Hazel page says polarization is not mentioned for this lens.",
@@ -1155,15 +1441,18 @@
           "label": "Black, smoke",
           "url": "https://www.otraeyewear.com/products/hazel-black",
           "polarized": null,
-          "price": 45.50,
-          "compare_at": 65.00,
+          "price": 65.0,
+          "compare_at": null,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "HAZ-BLKSMK-353",
           "image": "/media/products/otra-hazel.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+          "note": "The product page showed $65.00.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1175,8 +1464,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "teardrop",
-      "tags": ["aviator", "gift"],
-      "summary": "Otra describes Cameron in tortoiseshell as a classic aviator in lightweight acetate with brown lenses. On November 30, 2026 the product page showed $45.50, with a regular price of $65.00.",
+      "tags": [
+        "aviator",
+        "gift"
+      ],
+      "summary": "Otra describes Cameron in tortoiseshell as a classic aviator in lightweight acetate with brown lenses.",
       "size_line": "Otra lists frame width 143 mm, frame height 57.5 mm, and nose gap 15 mm. The inch figures next to those measurements are blank on the page.",
       "lens_line": "The page lists the frame colour as Tortoiseshell, the lens colour as Brown, and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "The Cameron page does not say whether this lens is polarized.",
@@ -1185,15 +1477,18 @@
           "label": "Tortoiseshell, brown",
           "url": "https://www.otraeyewear.com/products/cameron-tort-brown",
           "polarized": null,
-          "price": 45.50,
-          "compare_at": 65.00,
+          "price": 65.0,
+          "compare_at": null,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "CAMR-TRTBRN-962",
           "image": "/media/products/otra-cameron.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $45.50. The same page showed $65.00 as the regular price."
+          "note": "The product page showed $65.00.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1205,8 +1500,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "teardrop",
-      "tags": ["aviator", "gift"],
-      "summary": "Otra describes Yara as a classic aviator with a black frame and light blue lenses. On November 30, 2026 the product page showed $29.00, with a regular price of $65.00.",
+      "tags": [
+        "aviator",
+        "gift"
+      ],
+      "summary": "Otra describes Yara as a classic aviator with a black frame and light blue lenses.",
       "size_line": "Otra lists frame width 140 mm, frame height 55.5 mm, and nose gap 14 mm. The inch figures next to those measurements are blank on the page.",
       "lens_line": "The page lists the frame colour as Black, the lens colour as Blue, and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "Otra's page says the Yara lenses are non-polarized.",
@@ -1215,15 +1513,18 @@
           "label": "Black, light blue",
           "url": "https://www.otraeyewear.com/products/yara-black-light-blue",
           "polarized": false,
-          "price": 29.00,
-          "compare_at": 65.00,
+          "price": 29.0,
+          "compare_at": 65.0,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "YAR-BLKLBLU-999",
           "image": "/media/products/otra-yara.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $29.00. The same page showed $65.00 as the regular price."
+          "note": "The product page showed $29.00. The same page showed $65.00 as the regular price.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     },
@@ -1235,8 +1536,11 @@
       "merchant": "otra",
       "audience": "unisex",
       "shape": "hex",
-      "tags": ["classic", "gift"],
-      "summary": "Otra describes Hannah as a gold metal frame in a hexagon shape with a smokey gradient brown lens. On November 30, 2026 the product page showed $49.00, with a regular price of $70.00.",
+      "tags": [
+        "classic",
+        "gift"
+      ],
+      "summary": "Otra describes Hannah as a gold metal frame in a hexagon shape with a smokey gradient brown lens.",
       "size_line": "Otra lists frame width 140.7 mm, frame height 40.2 mm, and nose gap 20 mm. The inch figures next to those measurements are blank on the page.",
       "lens_line": "The page lists the frame colour as Gold, the lens colour as Smokey Brown, and lens category 2. It says all Otra sunglasses provide 100% UV protection (UV400).",
       "polarized_line": "Otra's page says the product description does not specify whether these lenses are polarized.",
@@ -1245,15 +1549,18 @@
           "label": "Gold, smokey brown",
           "url": "https://www.otraeyewear.com/products/hannah-gold-smokey-brown",
           "polarized": null,
-          "price": 49.00,
-          "compare_at": 70.00,
+          "price": 70.0,
+          "compare_at": null,
           "currency": "USD",
-          "price_checked": "2026-11-30",
+          "price_checked": "2026-12-06T19:06:35Z",
           "sku": "HAN-GLDSBRN-896",
           "image": "/media/products/otra-hannah.jpg",
           "image_width": 600,
           "image_height": 819,
-          "note": "Otra Eyewear showed $49.00. The same page showed $70.00 as the regular price."
+          "note": "The product page showed $70.00.",
+          "price_status": "shown",
+          "in_stock": true,
+          "price_source": "merchant product page"
         }
       ]
     }
@@ -1275,7 +1582,7 @@
       "title": "Fishing sunglasses",
       "h1": "Fishing sunglasses",
       "filter": "fishing",
-      "intro": "Costa writes these frames for the water, and every Costa lens on these pages is polarized. Oakley Half Jacket 2.0 XL is here because the colorway we priced is named Prizm Deep Water Polarized. Del Mar is a Costa name we did not match to a single product URL on November 15, 2026, so it is not a deal page and it has no price here. Search it on Costa's own site."
+      "intro": "Costa writes these frames for the water, and every Costa lens on these pages is polarized. Oakley Half Jacket 2.0 XL is here because the colorway linked is named Prizm Deep Water Polarized. Del Mar is a Costa name that was not matched to a single product URL, so it is not a deal page. Search it on Costa's own site."
     },
     {
       "type": "category",
@@ -1302,7 +1609,7 @@
       "title": "Wayfarer sunglasses",
       "h1": "Wayfarer sunglasses",
       "filter": "wayfarer",
-      "intro": "Ray-Ban Wayfarer RB2140 and New Wayfarer RB2132 are different model codes. The colorways linked here are 50-22 and 55-18. Neither product page showed a price in the text we read."
+      "intro": "Ray-Ban Wayfarer RB2140 and New Wayfarer RB2132 are different model codes. The colorways linked here are 50-22 and 55-18. A price is shown only when that product page showed one within the last 72 hours."
     },
     {
       "type": "category",
@@ -1328,7 +1635,7 @@
       "path": "best/polarized-sunglasses-under-200",
       "title": "Best polarized sunglasses under $200",
       "h1": "Polarized sunglasses under $200",
-      "intro": "A polarized colorway is listed with a price only when that price was read on the merchant page within the last 72 hours and is under $200. Older stored prices are not shown. Costa's pages did not show a price, so those frames are not listed as under $200. Non-polarized colorways with a current price under $200 are linked below and labeled as not polarized."
+      "intro": "A polarized colorway is listed with a price only when that price was read on the merchant page within the last 72 hours and is under $200. Older stored prices are not shown. A frame with no current price is not listed as under $200. Non-polarized colorways with a current price under $200 are linked below and labeled as not polarized."
     },
     {
       "type": "best",
@@ -1345,7 +1652,17 @@
       "path": "best/sunglasses-for-men",
       "title": "Best sunglasses for men",
       "h1": "Sunglasses men shop by name",
-      "ids": ["ray-ban-wayfarer-rb2140", "ray-ban-aviator-rb3025", "ray-ban-clubmaster-rb3016", "oakley-holbrook", "oakley-gascan", "costa-fantail", "costa-jose", "persol-714", "maui-jim-peahi"],
+      "ids": [
+        "ray-ban-wayfarer-rb2140",
+        "ray-ban-aviator-rb3025",
+        "ray-ban-clubmaster-rb3016",
+        "oakley-holbrook",
+        "oakley-gascan",
+        "costa-fantail",
+        "costa-jose",
+        "persol-714",
+        "maui-jim-peahi"
+      ],
       "intro": "Named models men search for. Fantail and Jose are the two Costa frames whose pages call them men's. The Ray-Ban, Oakley, Persol, and Maui Jim frames here are unisex titles. Prices are only the colorways we read."
     },
     {
@@ -1354,7 +1671,18 @@
       "path": "best/sunglasses-for-women",
       "title": "Best sunglasses for women",
       "h1": "Sunglasses women shop by name",
-      "ids": ["ray-ban-erika-rb4171", "ray-ban-wayfarer-rb2140", "ray-ban-round-metal-rb3447", "ray-ban-hexagonal-rb3548", "oakley-frogskins", "prada-pr-17ws", "prada-pr-19zs", "gucci-gg1494s", "maui-jim-red-sands", "persol-649"],
+      "ids": [
+        "ray-ban-erika-rb4171",
+        "ray-ban-wayfarer-rb2140",
+        "ray-ban-round-metal-rb3447",
+        "ray-ban-hexagonal-rb3548",
+        "oakley-frogskins",
+        "prada-pr-17ws",
+        "prada-pr-19zs",
+        "gucci-gg1494s",
+        "maui-jim-red-sands",
+        "persol-649"
+      ],
       "intro": "Erika, Round Metal, Hexagonal, Frogskins, Prada, Gucci, Red Sands, and 649 are the frames in this catalog people compare for a smaller or fashion-leaning fit. Ray-Ban titles Erika as unisex. This page does not rank them."
     },
     {
@@ -1367,8 +1695,8 @@
       "b": "oakley-holbrook",
       "intro": "Ray-Ban and Oakley are different companies and different shapes. This page puts the Wayfarer RB2140 colorway next to the Holbrook colorways we priced, because those are the two models people use as the stand-in for each brand. It is not a score.",
       "points": [
-        "Wayfarer RB2140, polished black, G-15, 50-22: the Ray-Ban page we opened did not show a price.",
-        "Holbrook OO9102 was read on November 15, 2026 in two colorways, Prizm Grey and Prizm Black Polarized. Those prices are more than 72 hours old, so this page does not show them.",
+        "Wayfarer RB2140, polished black, G-15, 50-22. A price is shown only when that Ray-Ban page showed one within the last 72 hours.",
+        "Holbrook OO9102 is linked in two colorways, Prizm Grey and Prizm Black Polarized. A price is shown only when that Oakley page showed one within the last 72 hours.",
         "Wayfarer on this page is a G-15 lens. Holbrook's everyday colorway on that read was Prizm Grey, and polarized is a separate Holbrook colorway.",
         "Both links go to the brand's own US site. CJ applications for Ray-Ban (3175074) and Oakley (1463156) are still pending, so those buttons are plain URLs. Otra Eyewear is the approved Awin program on this site."
       ]
@@ -1386,7 +1714,7 @@
         "Wayfarer is RB2140. The linked colorway is polished black, G-15 green, titled 50-22.",
         "New Wayfarer is RB2132. The linked colorway is polished tortoise, G-15 green, titled 55-18.",
         "A New Wayfarer Flash page is titled 52-18, so RB2132 is sold in more than one lens width. Do not treat 55 mm as the only New Wayfarer size.",
-        "Neither product page showed a price in the text we could read on November 15, 2026."
+        "A price is shown for either model only when that product page showed one within the last 72 hours."
       ]
     },
     {
@@ -1397,11 +1725,11 @@
       "h1": "Holbrook vs Frogskins",
       "a": "oakley-holbrook",
       "b": "oakley-frogskins",
-      "intro": "Both are square Oakley lifestyle frames in O Matter. The prices read on November 15, 2026 are more than 72 hours old, so this page does not show them.",
+      "intro": "Both are square Oakley lifestyle frames in O Matter. A price is shown only when that product page showed one within the last 72 hours.",
       "points": [
-        "Holbrook OO9102, matte black, Prizm Grey, XL 140 mm, 6-base lens, and the Prizm Black Polarized colorway of the same model, were both read on November 15, 2026. Those prices are not shown.",
-        "Frogskins OO9013, polished black, Prizm Black, XL 137 mm, 4-base lens, was also read that day. That colorway is not labeled polarized. The price is not shown.",
-        "Oakley says both models offer polarized and Iridium lenses. Only the Holbrook polarized colorway had a price on that read, and it is no longer shown.",
+        "Holbrook OO9102, matte black, Prizm Grey, XL 140 mm, 6-base lens, and the Prizm Black Polarized colorway of the same model, are separate links. A price is shown only when that page showed one within the last 72 hours.",
+        "Frogskins OO9013, polished black, Prizm Black, XL 137 mm, 4-base lens. That colorway is not labeled polarized.",
+        "Oakley says both models offer polarized and Iridium lenses. Only a colorway whose page showed a price within 72 hours has a number here.",
         "Holbrook's page mentions metal rivets. Frogskins' page describes the frame as the 1980s tooling brought back."
       ]
     },
@@ -1411,7 +1739,16 @@
       "path": "gifts/fathers-day-sunglasses",
       "title": "Father's Day sunglasses gifts",
       "h1": "Father's Day sunglasses gifts",
-      "ids": ["ray-ban-wayfarer-rb2140", "ray-ban-aviator-rb3025", "ray-ban-clubmaster-rb3016", "oakley-holbrook", "oakley-gascan", "costa-jose", "persol-649", "maui-jim-peahi"],
+      "ids": [
+        "ray-ban-wayfarer-rb2140",
+        "ray-ban-aviator-rb3025",
+        "ray-ban-clubmaster-rb3016",
+        "oakley-holbrook",
+        "oakley-gascan",
+        "costa-jose",
+        "persol-649",
+        "maui-jim-peahi"
+      ],
       "intro": "Frames people buy for a father, picked by model name. Costa calls Jose a men's fishing frame. The others are unisex titles. There is no review score on this page. If a price is missing, the merchant page did not show one when we checked."
     },
     {
@@ -1420,8 +1757,28 @@
       "path": "gifts/christmas-sunglasses",
       "title": "Christmas sunglasses gifts",
       "h1": "Christmas sunglasses gifts",
-      "ids": ["otra-yara", "otra-ila", "otra-kenny", "otra-cameron", "otra-stevie", "otra-hazel", "otra-hannah", "otra-rosie", "ray-ban-wayfarer-rb2140", "ray-ban-aviator-rb3025", "ray-ban-round-metal-rb3447", "oakley-frogskins", "oakley-holbrook", "persol-714", "prada-pr-17ws", "gucci-gg1494s", "maui-jim-red-sands", "costa-fantail"],
-      "intro": "A Christmas short list of named models, including Otra Eyewear. Otra prices were read on the Otra product page on November 30, 2026. A price last checked more than 72 hours ago is not shown."
+      "ids": [
+        "otra-yara",
+        "otra-ila",
+        "otra-kenny",
+        "otra-cameron",
+        "otra-stevie",
+        "otra-hazel",
+        "otra-hannah",
+        "otra-rosie",
+        "ray-ban-wayfarer-rb2140",
+        "ray-ban-aviator-rb3025",
+        "ray-ban-round-metal-rb3447",
+        "oakley-frogskins",
+        "oakley-holbrook",
+        "persol-714",
+        "prada-pr-17ws",
+        "gucci-gg1494s",
+        "maui-jim-red-sands",
+        "costa-fantail"
+      ],
+      "intro": "A December short list of named models, including Otra Eyewear. A price is shown only when that product page was checked within the last 72 hours."
     }
-  ]
+  ],
+  "price_checked": "2026-12-06T19:06:35Z"
 }
