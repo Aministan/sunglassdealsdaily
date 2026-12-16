@@ -55,7 +55,7 @@
       "network": "awin",
       "awin_advertiser_id": "96299",
       "awin_publisher_id": "3177541",
-      "tracked": true,
+      "tracked": false,
       "status": "Awin approved"
     }
   },
@@ -1698,7 +1698,7 @@
         "Wayfarer RB2140, polished black, G-15, 50-22. A price is shown only when that Ray-Ban page showed one within the last 72 hours.",
         "Holbrook OO9102 is linked in two colorways, Prizm Grey and Prizm Black Polarized. A price is shown only when that Oakley page showed one within the last 72 hours.",
         "Wayfarer on this page is a G-15 lens. Holbrook's everyday colorway on that read was Prizm Grey, and polarized is a separate Holbrook colorway.",
-        "Both links go to the brand's own US site. CJ applications for Ray-Ban (3175074) and Oakley (1463156) are still pending, so those buttons are plain URLs. Otra Eyewear is the approved Awin program on this site."
+        "Both links go to the brand's own US site. CJ applications for Ray-Ban (3175074) and Oakley (1463156) are still pending, so those buttons are plain URLs."
       ]
     },
     {

@@ -497,7 +497,7 @@ def page(path, title, desc, body, jsonld=None, index=True, image=None, lastmod=N
 {body}
 </main>
 <footer>
-<p>We may earn a commission if you buy through our links, at no extra cost to you. Otra Eyewear buttons are Awin links. Other buttons open the merchant's own product page. <a href="{PREFIX}/disclosure/">Affiliate disclosure</a>.</p>
+<p>Buttons open the merchant's own product page. This site does not currently use affiliate tracking links or earn a commission through them. <a href="{PREFIX}/disclosure/">Affiliate disclosure</a>.</p>
 <p><a href="{PREFIX}/about/">About</a> · <a href="{PREFIX}/privacy/">Privacy</a> · <a href="{PREFIX}/llms.txt">llms.txt</a> · <a href="{PREFIX}/sitemap.xml">Sitemap</a></p>
 <p>© {UPDATED.year} {e(NAME)}. Written by {e(OWNER)}. Not affiliated with Ray-Ban, Oakley, Costa, Maui Jim, Persol, Prada, Gucci, Sunglass Hut, or Otra Eyewear.</p>
 </footer>
@@ -631,6 +631,11 @@ def tracking_answer(product):
         return (
             f"Yes. {row['name']} is an approved Awin program (advertiser {mid}, publisher {links.AWIN_PUBLISHER_ID}). "
             "The button is an Awin tracking link, and the product page address is carried inside that link."
+        )
+    if (row.get("network") or "").lower() == "awin":
+        return (
+            "No. The button opens the merchant's own product page. "
+            "Affiliate tracking for this store is currently disabled, so the URL has no tracking parameters."
         )
     return (
         "No. The button opens the merchant's own product page. "
@@ -1067,7 +1072,7 @@ def render_static():
 <h1>About {e(NAME)}</h1>
 <p>{e(NAME)} is a static guide to famous sunglasses, written by {e(OWNER)}. It lists one page per model: Ray-Ban Wayfarer, Aviator, Clubmaster, Oakley Holbrook, Frogskins, Costa fishing frames, Maui Jim, Persol, Prada, Gucci styles sold at Sunglass Hut, and Otra Eyewear.</p>
 <p>The price and the buy button sit above the photo, which is the layout that works on our fragrance sister site. A dollar amount is stored only after we read it on the merchant's public product page, and it is shown only when that check is within 72 hours. This site does not invent prices, star ratings, or reviews.</p>
-<p>Otra Eyewear is an approved Awin program (advertiser 96299, publisher {links.AWIN_PUBLISHER_ID}). Those buttons are Awin tracking links. Commission Junction applications are still pending for Ray-Ban US (advertiser 3175074), Oakley US (1463156), Sunglass Hut US (4025749), and Costa Del Mar (5626771). Until one of those is approved, its button is a plain link to the merchant. The sid on a tracked link is pagetype-slug-placement.</p>
+<p>Otra Eyewear tracking is currently disabled, so those buttons open Otra Eyewear's own product pages with no tracking parameters. This site does not currently earn a commission through its links. Commission Junction applications are still pending for Ray-Ban US (advertiser 3175074), Oakley US (1463156), Sunglass Hut US (4025749), and Costa Del Mar (5626771). Until one of those is approved, its button is a plain link to the merchant.</p>
 <p>The public site is https://sunglassdealsdaily.com. Canonical URLs, the sitemap, and internal links use that host with no path prefix. The github.io address redirects here. The custom domain is set in GitHub Pages; this repo does not include a CNAME file.</p>
 """
     privacy = f"""
@@ -1075,30 +1080,30 @@ def render_static():
 <h1>Privacy</h1>
 <p>{e(NAME)} is a static site. It has no accounts, no newsletter, and no form. The pages themselves do not set cookies and do not embed a third-party tracker.</p>
 <p>GitHub Pages, which hosts the site, receives the usual request data (IP address, user agent, and the page you asked for) in its own logs. Read GitHub's privacy statement for how that host handles logs.</p>
-<p>Outbound buttons go to Ray-Ban, Oakley, Costa Del Mar, Sunglass Hut, or Otra Eyewear. Otra Eyewear buttons pass through Awin, which can set that network's cookie. The other buttons do not add tracking parameters while those Commission Junction applications are pending. Those sites have their own privacy policies and may set their own cookies after you leave this site. We do not receive your payment details.</p>
+<p>Outbound buttons go to Ray-Ban, Oakley, Costa Del Mar, Sunglass Hut, or Otra Eyewear. Buttons do not pass through an affiliate network and do not add tracking parameters. Those sites have their own privacy policies and may set their own cookies after you leave this site. We do not receive your payment details.</p>
 <p>We do not sell personal information. There is no advertising cookie on these pages.</p>
 <p>Questions: this site is published by {e(OWNER)}.</p>
 """
     disclosure = f"""
 <p class="crumbs"><a href="{PREFIX}/">Home</a> / Disclosure</p>
 <h1>Affiliate disclosure</h1>
-<p>{e(NAME)} earns a commission if you buy Otra Eyewear through our links. You do not pay extra for that. As of {UPDATED.isoformat()}, that commission is through Awin. Otra Eyewear buttons are Awin tracking links for advertiser 96299 and publisher {links.AWIN_PUBLISHER_ID}.</p>
-<p>The Commission Junction applications below are still pending. Those buttons stay the store's own product page, with no tracking parameters. This site does not earn a commission through any other network.</p>
+<p>{e(NAME)} does not currently earn a commission through its links. Otra Eyewear tracking is disabled, and Otra Eyewear buttons open Otra Eyewear's own product pages with no tracking parameters.</p>
+<p>The Commission Junction applications below are still pending. Those buttons stay the store's own product page, with no tracking parameters. This site does not earn a commission through any network.</p>
 <ul>
-<li>Otra Eyewear, Awin advertiser 96299, publisher {links.AWIN_PUBLISHER_ID}, approved.</li>
+<li>Otra Eyewear, tracking disabled.</li>
 <li>Ray-Ban US, CJ advertiser 3175074, application pending.</li>
 <li>Oakley US, CJ advertiser 1463156, application pending.</li>
 <li>Sunglass Hut US, CJ advertiser 4025749, application pending.</li>
 <li>Costa Del Mar, CJ advertiser 5626771, application pending.</li>
 </ul>
-<p>Every product URL lives in one file, <code>data/links.json</code>, on that product's key. Otra uses <code>network</code> <code>awin</code> and <code>tracked</code> true. <code>tracked</code> is the per-merchant switch. When it is true, the build writes an Awin deeplink and does not request it. The clickref is the same sid as the other pages: <code>{{pagetype}}-{{slug}}-{{placement}}</code>. For a CJ merchant, set <code>cj.click_base</code> after that program is approved. Placements used on the pages are cta, table, grid, and also. The sid is at most 64 characters and uses only letters, numbers, hyphens, and underscores.</p>
+<p>Every product URL lives in one file, <code>data/links.json</code>, on that product's key. Otra uses <code>network</code> <code>awin</code> and <code>tracked</code> false. <code>tracked</code> is the per-merchant switch. While it is false, the build writes the plain product URL. For a CJ merchant, set <code>cj.click_base</code> after that program is approved. Placements used on the pages are cta, table, grid, and also. The sid is at most 64 characters and uses only letters, numbers, hyphens, and underscores.</p>
 <p>A price is shown only when <code>price_checked</code> is within 72 hours. A CJ product feed can fill <code>offers[].price</code> later. Match <code>advertiser_id</code> plus <code>sku</code>. The build will not invent a price if the feed row has none. <code>scripts/apply_feed.py</code> does that merge from a local file and does not call the network.</p>
 <p>This site does not link to Amazon, eBay, Walmart, Nordstrom Rack, or Sephora. It does not publish star ratings or customer reviews. Prices change. The date on a price is the day we read it on the merchant page.</p>
 <p>{e(NAME)} is not Ray-Ban, Oakley, Costa, Maui Jim, Persol, Prada, Gucci, Sunglass Hut, or Otra Eyewear.</p>
 """
-    page("about", f"About {NAME}", f"{NAME} is {OWNER}'s static sunglass deal guide. Otra Eyewear links earn a commission through Awin. Other CJ applications are still pending.", about, index=True)
-    page("privacy", f"Privacy · {NAME}", f"Privacy policy for {NAME}. Static pages, no accounts. Otra Eyewear buttons go through Awin.", privacy, index=True)
-    page("disclosure", f"Affiliate disclosure · {NAME}", "This site earns a commission through Awin on Otra Eyewear. CJ applications for Ray-Ban, Oakley, Sunglass Hut, and Costa are still pending.", disclosure, index=True)
+    page("about", f"About {NAME}", f"{NAME} is {OWNER}'s static sunglass deal guide. Otra Eyewear tracking is disabled and buttons are plain merchant links. Other CJ applications are still pending.", about, index=True)
+    page("privacy", f"Privacy · {NAME}", f"Privacy policy for {NAME}. Static pages, no accounts. Buttons do not pass through an affiliate network.", privacy, index=True)
+    page("disclosure", f"Affiliate disclosure · {NAME}", "This site does not currently earn a commission through its links. Otra Eyewear tracking is disabled.", disclosure, index=True)
     missing = f"""
 <p class="crumbs"><a href="{PREFIX}/">Home</a></p>
 <h1>Page not found</h1>
@@ -1140,7 +1145,7 @@ def render_brands():
     body = (
         f'<p class="crumbs"><a href="{PREFIX}/">Home</a> / Brands</p>'
         "<h1>Sunglass brands</h1>"
-        "<p class='sub'>Otra Eyewear buttons are Awin links. Ray-Ban and Oakley link to their own US stores. Costa links to Costa. Maui Jim, Persol, Prada, and Gucci link to the Sunglass Hut product page.</p>"
+        "<p class='sub'>Otra Eyewear buttons open Otra Eyewear's own product pages. Ray-Ban and Oakley link to their own US stores. Costa links to Costa. Maui Jim, Persol, Prada, and Gucci link to the Sunglass Hut product page.</p>"
         f"<div class='grid'>{''.join(cards)}</div>"
     )
     desc = "Brand pages for Otra Eyewear, Ray-Ban, Oakley, Costa Del Mar, Maui Jim, Persol, Prada, and Gucci sunglasses."
@@ -1154,11 +1159,11 @@ def render_brands():
         rows.sort(key=offer_rank)
         if brand == "Otra Eyewear":
             brand_desc = (
-                f"Otra Eyewear sunglasses on {NAME}. Prices were read on otraeyewear.com and show only within 72 hours. Buy buttons are Awin links."
+                f"Otra Eyewear sunglasses on {NAME}. Prices were read on otraeyewear.com and show only within 72 hours. Buy buttons open Otra Eyewear's own product pages."
             )
             brand_intro = (
                 f"{len(rows)} Otra Eyewear sunglasses from otraeyewear.com. "
-                "Buy buttons are Awin links (advertiser 96299). A price is shown only when that product page was checked within 72 hours."
+                "Buy buttons open Otra Eyewear's own product pages. A price is shown only when that product page was checked within 72 hours."
             )
         else:
             brand_desc = f"{brand} models on {NAME}. A price is shown only for a colorway whose product page showed one within the last 72 hours."
@@ -1306,7 +1311,7 @@ def render_black_friday():
         ),
         (
             "Do these buttons use affiliate tracking?",
-            "Otra Eyewear buttons are Awin tracking links. Ray-Ban, Oakley, Sunglass Hut, and Costa buttons open the merchant's own product page while those CJ applications are pending.",
+            "No. Otra Eyewear tracking is disabled. Ray-Ban, Oakley, Sunglass Hut, and Costa buttons open the merchant's own product page while those CJ applications are pending.",
         ),
     ]
     faq_html, faq_ld = faq_block(faqs)
@@ -1459,7 +1464,7 @@ def main():
         + (
             "<h2>Featured picks</h2>"
             "<p class='sub'>Costa, Persol, Maui Jim, Prada, Gucci, and Otra Eyewear, when that product page showed a price. "
-            f"<a href='{PREFIX}/brands/otra-eyewear/'>Otra Eyewear</a> buttons are Awin links.</p>"
+            f"<a href='{PREFIX}/brands/otra-eyewear/'>Otra Eyewear</a> buttons open Otra Eyewear's own product pages.</p>"
             "<div class='grid'>"
             + "".join(card(p, "home", "featured") for p in featured_products)
             + "</div>"
@@ -1480,7 +1485,7 @@ def main():
     )
     desc = (
         "Sunglass gifts and deals for December 2026. A price is shown only when the merchant page was checked within the last 72 hours. "
-        "Otra Eyewear buttons are Awin links."
+        "Buttons open the merchant's own product page."
     )
     website = {
         "@context": "https://schema.org",
