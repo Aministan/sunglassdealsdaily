@@ -6,11 +6,11 @@ A price is stored only when that colorway's public merchant page showed the numb
 
 ## Where links live
 
-Every outbound URL is in `data/links.json`, on the product. Otra Eyewear is an approved Awin program. The other merchants still have CJ applications pending:
+Every outbound URL is in `data/links.json`, on the product. Otra Eyewear Awin tracking is currently disabled (`tracked` false), so its buttons are plain product URLs. The other merchants still have CJ applications pending:
 
 | Store | Network | Advertiser |
 | --- | --- | --- |
-| Otra Eyewear | Awin, tracked | 96299 (publisher 3177541) |
+| Otra Eyewear | Awin, tracking disabled | 96299 (publisher 3177541) |
 | Ray-Ban US | CJ, pending | 3175074 |
 | Oakley US | CJ, pending | 1463156 |
 | Sunglass Hut US | CJ, pending | 4025749 |
